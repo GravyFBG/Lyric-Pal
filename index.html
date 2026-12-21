@@ -1112,6 +1112,10 @@ html:not(.gmode) .gonly{display:none!important}html.gmode .conly{display:none!im
 .askbtns{display:flex;justify-content:flex-end;gap:10px;margin-top:14px}
 .askbtns .btn{min-height:48px;padding:0 18px;font-weight:800}
 .about a{color:inherit}
+/* zoom settings */
+html:not(.focus) .top,html:not(.focus) .wrap,html:not(.focus) .bbar,html:not(.focus) #warnbar{zoom:var(--z-app,1)}
+.modal .mbox{zoom:var(--z-app,1)}#impm .mbox{zoom:calc(var(--z-app,1)*var(--z-wiz,1))}
+#side{zoom:var(--z-words,1)}
 /* animations off */
 html.noanim *,html.noanim *::before,html.noanim *::after{animation:none!important;transition:none!important}
 @media (prefers-reduced-motion:reduce){body::before,body::after{animation:none!important}}
@@ -1124,7 +1128,6 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation:none!importan
   <button class="ib" id="libbtn" aria-label="Library" title="Your songs and albums"></button>
   <div id="ctr"><button class="ib hb" id="undobtn" aria-label="Undo" title="Undo" disabled></button><time id="clock" aria-label="Local time"></time><button class="ib hb" id="redobtn" aria-label="Redo" title="Redo" disabled></button></div>
   <button class="ib" id="toolbtn" aria-label="Metronome and tuner" title="Metronome and tuner"></button>
-  <button class="ib" id="fsbtn" aria-label="Full screen" title="Full screen"></button>
   <div class="tb">
       <button class="ib" id="gearbtn" aria-label="Settings" title="Settings" aria-haspopup="dialog" aria-expanded="false"></button>
   </div>
@@ -1309,7 +1312,10 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.</pre></details>
 <div class="ascr" id="ascr" role="group" aria-label="Auto scroll"><div class="ascg" title="Drag to move" aria-hidden="true"></div><button type="button" class="ascu" aria-label="Previous section"></button><button type="button" class="ascf" aria-label="Faster">+</button><span class="ascv">1×</span><button type="button" class="ascp" aria-label="Start auto scroll"></button><button type="button" class="ascm" aria-label="Slower">−</button><button type="button" class="ascd" aria-label="Next section"></button></div>
 <div id="setpop" role="dialog" aria-label="Settings" hidden>
   <div class="prow pacts nfonly"><button type="button" class="pact" id="thbtn" aria-label="Color schemes"></button><button type="button" class="pact" id="setbtn" aria-label="Backup and sync"></button><button type="button" class="pact" id="aboutbtn" aria-label="About"></button></div>
-  <div class="prow"><span>Text size</span><div class="fsz" role="group" aria-label="Lyric text size"><button type="button" id="tfsm" aria-label="Smaller text">A−</button><span id="tfsv">100%</span><button type="button" id="tfsp" aria-label="Bigger text">A+</button></div></div>
+  <div class="prow nfonly zrow"><span>Whole app zoom</span><div class="fsz" role="group" aria-label="Whole app zoom"><button type="button" data-z="app" data-d="-1" aria-label="Zoom out">A−</button><span id="zv-app">100%</span><button type="button" data-z="app" data-d="1" aria-label="Zoom in">A+</button></div></div>
+  <div class="prow nfonly zrow"><span>Wizard size</span><div class="fsz" role="group" aria-label="Wizard size"><button type="button" data-z="wiz" data-d="-1" aria-label="Smaller Wizard">A−</button><span id="zv-wiz">100%</span><button type="button" data-z="wiz" data-d="1" aria-label="Bigger Wizard">A+</button></div></div>
+  <div class="prow nfonly zrow wtrow"><span>Word tools size</span><div class="fsz" role="group" aria-label="Word tools size"><button type="button" data-z="words" data-d="-1" aria-label="Smaller word tools">A−</button><span id="zv-words">100%</span><button type="button" data-z="words" data-d="1" aria-label="Bigger word tools">A+</button></div></div>
+  <div class="prow"><span>Lyric text size</span><div class="fsz" role="group" aria-label="Lyric text size"><button type="button" id="tfsm" aria-label="Smaller text">A−</button><span id="tfsv">100%</span><button type="button" id="tfsp" aria-label="Bigger text">A+</button></div></div>
   <div class="prow lcrow nfonly" data-m="e"><span>Lyric color</span><div class="lcs" role="group" aria-label="Lyric color"><button type="button" class="lcauto" data-c="" aria-label="Theme color">Theme</button><button type="button" data-c="#FFFFFF" aria-label="White" style="--c:#FFFFFF"></button><button type="button" data-c="#FFF4E6" aria-label="Cream" style="--c:#FFF4E6"></button><button type="button" data-c="#FFD54A" aria-label="Yellow" style="--c:#FFD54A"></button><button type="button" data-c="#7FD1FF" aria-label="Light blue" style="--c:#7FD1FF"></button><button type="button" data-c="#111111" aria-label="Black" style="--c:#111111"></button><label class="lccus" aria-label="Custom color"><input type="color" value="#FFFFFF"></label></div></div>
   <div class="prow lcrow fonly" data-m="f"><span>Lyric color</span><div class="lcs" role="group" aria-label="Lyric color"><button type="button" class="lcauto" data-c="" aria-label="Theme color">Theme</button><button type="button" data-c="#FFFFFF" aria-label="White" style="--c:#FFFFFF"></button><button type="button" data-c="#FFF4E6" aria-label="Cream" style="--c:#FFF4E6"></button><button type="button" data-c="#FFD54A" aria-label="Yellow" style="--c:#FFD54A"></button><button type="button" data-c="#7FD1FF" aria-label="Light blue" style="--c:#7FD1FF"></button><button type="button" data-c="#111111" aria-label="Black" style="--c:#111111"></button><label class="lccus" aria-label="Custom color"><input type="color" value="#FFFFFF"></label></div></div>
   <div class="prow fonly"><span>Lyrics side</span><div class="seg2" id="fside" role="group" aria-label="Which side the lyrics are on in full screen"><button type="button" data-l="left" style="padding:0 14px">Left</button><button type="button" data-l="right" style="padding:0 14px">Right</button></div></div>
@@ -1317,7 +1323,6 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.</pre></details>
   <div class="prow nfonly lsrow"><span>Lyrics side</span><div class="seg2" id="lside" role="group" aria-label="Which side the lyrics are on"><button type="button" data-s="left" style="width:auto;padding:0 14px">Left</button><button type="button" data-s="right" style="width:auto;padding:0 14px">Right</button></div></div>
   <div class="prow"><span id="plainlab">Plain black or white background</span><button class="sw" id="plainsw" role="switch" aria-checked="false" aria-labelledby="plainlab"></button></div>
   <div class="prow"><span id="animlab">Animations (battery)</span><button class="sw" id="animsw" role="switch" aria-checked="true" aria-labelledby="animlab"></button></div>
-  <div class="prow nfonly fsrow"><span id="afslab">Always open full screen</span><button class="sw" id="afssw" role="switch" aria-checked="false" aria-labelledby="afslab"></button></div>
   <div class="prow nfonly"><span id="sidelab">Word tools panel</span><button class="sw" id="sidesw" role="switch" aria-checked="true" aria-labelledby="sidelab"></button></div>
   <div class="prow nfonly wizrow"><span id="wizlab">Wizard button</span><button class="sw" id="wizsw" role="switch" aria-checked="true" aria-labelledby="wizlab"></button></div>
   <div class="prow nfonly"><span id="syllab">Syllable count on each line</span><button class="sw" id="sylsw" role="switch" aria-checked="true" aria-labelledby="syllab"></button></div>
@@ -2279,6 +2284,16 @@ if(window.GSYNC||GMODE){const v=document.getElementById("appver");if(v)v.textCon
  function step(d){const m=mode(),v=Math.max(.7,Math.min(2,Math.round((S[m]+d)*10)/10));S[m]=v;ls(KEYS[m],String(v));apply();if($("setpop").hidden)toast("Text "+Math.round(v*100)+"%")}
  $("tfsm").onclick=()=>step(-.1);$("tfsp").onclick=()=>step(.1);window.applyTextSize=apply;apply()})();
 
+
+/* ---------- zoom: whole app, Wizard, word tools ---------- */
+(function(){const de=document.documentElement,K={app:"lyricbuilder.zapp",wiz:"lyricbuilder.zwiz",words:"lyricbuilder.zwords"},Z={};
+ const R={app:[.8,1.5],wiz:[.8,1.6],words:[.8,1.6]};
+ function apply(k){const v=Z[k];de.style.setProperty("--z-"+k,String(v));const s=$("zv-"+k);if(s)s.textContent=Math.round(v*100)+"%";
+  document.querySelectorAll('[data-z="'+k+'"]').forEach(b=>{b.disabled=(+b.dataset.d<0&&v<=R[k][0])||(+b.dataset.d>0&&v>=R[k][1])});
+  if(k!=="wiz")setTimeout(()=>{ed.querySelectorAll(".lt").forEach(fit);dispatchEvent(new Event("resize"))},30)}
+ Object.keys(K).forEach(k=>{const v=parseFloat(ls(K[k]));Z[k]=v>=R[k][0]&&v<=R[k][1]?v:1;apply(k)});
+ document.querySelectorAll("[data-z]").forEach(b=>b.onclick=()=>{const k=b.dataset.z;Z[k]=Math.max(R[k][0],Math.min(R[k][1],Math.round((Z[k]+(+b.dataset.d)*.1)*10)/10));ls(K[k],String(Z[k]));apply(k)})})();
+
 /* ---------- lyrics only ---------- */
 (function(){const d=document,de=d.documentElement;let ourFs=false;
  $("focbtn").innerHTML=IC.lines;$("bfoc").innerHTML=IC.lines+"<span>Lyrics</span>";$("focx").innerHTML=IC.x+"<span>Exit</span>";$("fgear").innerHTML=IC.gear;
@@ -2461,7 +2476,7 @@ if(window.GSYNC||GMODE){const v=document.getElementById("appver");if(v)v.textCon
  function sync(){const id=de.getAttribute("data-scheme")||"";if(id===cur)return;cur=id;build(["fall","winter","spring","gravy","forestrain"].includes(id)?id:"")}
  new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:["data-scheme"]});sync()})();
 /* ---------- full screen ---------- */
-(function(){const d=document,de=d.documentElement,b=$("fsbtn");
+(function(){const d=document,de=d.documentElement,b=$("fsbtn");if(!b)return;
  if(!(de.requestFullscreen||de.webkitRequestFullscreen)){de.classList.add("nofs");return}
  const on=SV('<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>'),off=SV('<path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/>');
  const isFs=()=>!!(d.fullscreenElement||d.webkitFullscreenElement);

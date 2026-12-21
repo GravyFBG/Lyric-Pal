@@ -1,6 +1,6 @@
 # Lyric Pal
 
-A songwriting app: lyrics in sections, syllable counts, rhymes and thesaurus, chords and tabs, voice memos, a metronome and tuner, full-screen auto-scrolling lyrics and 40 themes.
+A songwriting app: lyrics in sections, rhymes, thesaurus and dictionary, chords and tabs, voice memos, a metronome and tuner, full-screen auto-scrolling lyrics and 40 themes.
 
 - Runs entirely in the browser (installable as a home-screen app). Hosted on GitHub Pages at `https://gravyfbg.github.io/Lyric-Pal/`.
 - Songs live in **lyric books**. Each book is one small .json file in the Google Drive of the person who started it (in My Drive), shared with anyone else who uses it. You can keep several books and switch between them from the dropdown at the top of the Library.
@@ -11,7 +11,7 @@ A songwriting app: lyrics in sections, syllable counts, rhymes and thesaurus, ch
 
 ## Files
 Everything sits at the top level of the repo, plus the `data` folder:
-`index.html`, `config.js`, `sw.js`, `manifest.webmanifest`, `privacy.html`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `README.md`, and `data/` (the word lists for rhymes, the thesaurus, the dictionary and syllable counts, with their licenses).
+`index.html`, `config.js`, `sw.js`, `manifest.webmanifest`, `privacy.html`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `README.md`, and `data/` (the word lists for rhymes, the thesaurus and the dictionary, with their licenses).
 
 Never upload personal files (lyric backups, the client-secret JSON from Google Cloud). The repo is public.
 

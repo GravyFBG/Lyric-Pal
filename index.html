@@ -11,7 +11,7 @@
 <script src="config.js?v=1.0"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <title>Lyric Pal</title>
-<meta name="claude:search" content="A songwriting notebook for drafting lyrics in sections like verses and choruses, with syllable counts beside each line, word tools for rhymes and meanings, and short voice clips. It looks like a lyric sheet on a music stand and comes in 40 colour themes, from retro consoles to a rainy forest.">
+<meta name="claude:search" content="A songwriting notebook for drafting lyrics in sections like verses and choruses, with chords and tabs per section, word tools for rhymes and meanings, and short voice clips. It looks like a lyric sheet on a music stand and comes in 40 colour themes, from retro consoles to a rainy forest.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&family=Newsreader:opsz,wght@6..72,400;6..72,600&display=swap" rel="stylesheet">
 <style>
@@ -1210,7 +1210,7 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation:none!importan
 </div></div>
 <div class="modal" id="aboutm" role="dialog" aria-modal="true" aria-labelledby="abouth"><div class="mbox">
   <div class="mh"><h2 id="abouth">About</h2><button class="ib xb" data-close aria-label="Close"></button></div>
-  <div class="about"><p><b>Lyric Pal</b> is a notebook for writing songs: lyrics in sections like verses and choruses, a syllable count on every line, and word tools beside you while you write.</p>
+  <div class="about"><p><b>Lyric Pal</b> is a notebook for writing songs: lyrics in sections like verses and choruses, chords and tabs for each section, and word tools beside you while you write.</p>
   <ul class="conly"><li><b>Your songs</b> live in this browser on this device. There’s no Lyric Pal server and no account to make. Syncing a copy to your Claude account is optional, and off until you turn it on in Backup.</li>
   <li><b>Word tools work offline.</b> Rhymes, the thesaurus and the dictionary come from word lists built into the app.</li>
   <li><b>Claude is only asked when you tap Ask Claude.</b> Everything else, including the Wizard turning pasted text into sections, runs on your device.</li>
@@ -1228,7 +1228,7 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation:none!importan
   <h3>Word data credits</h3>
   <p class="hint">The rhymes, thesaurus and dictionary are built from these word lists.</p>
   <ul class="cred">
-   <li><b>Rhymes and syllables:</b> the CMU Pronouncing Dictionary, Carnegie Mellon University, via the cmu-pronouncing-dictionary package.</li>
+   <li><b>Rhymes:</b> the CMU Pronouncing Dictionary, Carnegie Mellon University, via the cmu-pronouncing-dictionary package.</li>
    <li><b>Thesaurus:</b> the Moby Thesaurus by Grady Ward, public domain, combined with WordNet synonyms and antonyms.</li>
    <li><b>Dictionary:</b> WordNet 3.1, Princeton University.</li>
    <li><b>Ranking common words first:</b> the SUBTLEXus word frequency list, via the subtlex-word-frequencies package.</li>
@@ -1325,7 +1325,6 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.</pre></details>
   <div class="prow"><span id="animlab">Animations (battery)</span><button class="sw" id="animsw" role="switch" aria-checked="true" aria-labelledby="animlab"></button></div>
   <div class="prow nfonly"><span id="sidelab">Word tools panel</span><button class="sw" id="sidesw" role="switch" aria-checked="true" aria-labelledby="sidelab"></button></div>
   <div class="prow nfonly wizrow"><span id="wizlab">Wizard button</span><button class="sw" id="wizsw" role="switch" aria-checked="true" aria-labelledby="wizlab"></button></div>
-  <div class="prow nfonly"><span id="syllab">Syllable count on each line</span><button class="sw" id="sylsw" role="switch" aria-checked="true" aria-labelledby="syllab"></button></div>
   <div class="prow"><span id="secllab">Section lines in full screen</span><button class="sw" id="seclsw" role="switch" aria-checked="true" aria-labelledby="secllab"></button></div>
   <div class="prow nfonly"><span id="clklab">Show clock</span><button class="sw" id="clksw" role="switch" aria-checked="true" aria-labelledby="clklab"></button></div>
 </div>
@@ -1424,7 +1423,7 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden){clearTimeo
 /* ---------- syllables ---------- */
 function syl(w){w=w.toLowerCase().replace(/[^a-z]/g,"");if(!w)return 0;if(w.length<=3)return 1;w=w.replace(/(?:[^laeiouy]es|ed|[^laeiouy]e)$/,"").replace(/^y/,"");const m=w.match(/[aeiouy]{1,2}/g);return m?m.length:1}
 function sylW(w){w=w.toLowerCase().replace(/^'+|'+$/g,"");if(typeof WD!=="undefined"){const e=WD.words&&WD.words.get(w);if(e)return e.s;if(WD.syl&&WD.syl.has(w))return WD.syl.get(w)}return syl(w)}
-function sylLine(t){return (String(t).replace(/[’‘]/g,"'").match(/[A-Za-z']+/g)||[]).reduce((n,w)=>n+sylW(w),0)}
+function sylLine(t){return 0}/* syllable counts removed */
 function lastWord(t){const m=String(t).replace(/[’‘]/g,"'").match(/[A-Za-z']+(?=[^A-Za-z']*$)/);return m?m[0].replace(/^'+|'+$/g,"").toLowerCase():""}
 
 /* ---------- editor ---------- */
@@ -1482,9 +1481,9 @@ function secInfo(sec,btn){let p=$("sinfo");if(!p){p=el("div");p.id="sinfo";p.set
   document.addEventListener("pointerdown",e=>{if(!p.hidden&&!p.contains(e.target)&&!(p._b&&p._b.contains(e.target)))p.hidden=true});
   document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!p.hidden){p.hidden=true;e.stopPropagation()}},true);addEventListener("scroll",()=>{p.hidden=true},true);addEventListener("resize",()=>{p.hidden=true})}
  if(!p.hidden&&p._b===btn){p.hidden=true;return}
- const lines=sec.lines.filter(l=>l.text.trim()),words=lines.reduce((n,l)=>n+(l.text.match(/[A-Za-z0-9’']+/g)||[]).length,0),syls=lines.reduce((n,l)=>n+sylLine(l.text),0);
+ const lines=sec.lines.filter(l=>l.text.trim()),words=lines.reduce((n,l)=>n+(l.text.match(/[A-Za-z0-9’']+/g)||[]).length,0);
  p.setAttribute("aria-label",sec.label+" counts");p.innerHTML="";p.append(el("div","sit",sec.label));
- [["Syllables",syls],["Lines",lines.length],["Words",words]].forEach(r=>{const d=el("div","sir");d.append(el("span","",r[0]),el("b","",String(r[1])));p.append(d)});
+ [["Lines",lines.length],["Words",words]].forEach(r=>{const d=el("div","sir");d.append(el("span","",r[0]),el("b","",String(r[1])));p.append(d)});
  p._b=btn;p.hidden=false;const r=btn.getBoundingClientRect(),w=p.offsetWidth,hh=p.offsetHeight;p.style.left=Math.max(8,Math.min(r.left+r.width/2-w/2,innerWidth-w-8))+"px";p.style.top=(r.bottom+6+hh>innerHeight?r.top-hh-6:r.bottom+6)+"px"}
 function render(fid,caret){
  if(HIST.sid!==song().id)histReset();
@@ -1495,7 +1494,7 @@ function render(fid,caret){
   const h=el("div","sh"),lb=el("button","lab",sec.label);lb.type="button";lb.title="Rename section";lb.setAttribute("aria-label","Section "+sec.label+". Tap to rename.");lb.onclick=()=>pickLabel(sec);const hl=el("div","shl"),isRec=REC&&REC.sid===sec.id,mb=el("button","smic"+(isRec?" rec":""));mb.type="button";mb.dataset.rec=sec.id;mb.innerHTML=isRec?IC.stop:IC.mic;if(isRec)mb.append(el("span","","Stop "+fmt((Date.now()-REC.t0)/1000)));mb.setAttribute("aria-label",isRec?"Stop recording":"Record a voice memo in "+sec.label);mb.onclick=()=>recFor(sec);const tm=document.createElement("input");tm.className="stime";tm.value=sec.time||"";tm.placeholder="0:00";tm.readOnly=document.documentElement.classList.contains("focus");tm.maxLength=8;tm.setAttribute("inputmode","numeric");tm.setAttribute("aria-label","Start time of "+sec.label);tm.title="When this section starts";tm.autocomplete="off";
   tm.oninput=()=>{const d=tm.value.replace(/\D/g,"").replace(/^0+(?=\d{3})/,"").slice(-4);tm.value=d.length<=2?d:d.slice(0,-2)+":"+d.slice(-2);try{tm.setSelectionRange(tm.value.length,tm.value.length)}catch(e){}};
   tm.onchange=null;tm.onblur=()=>{const v=normTime(tm.value);tm.value=v;if((sec.time||"")!==v){sec.time=v||undefined;touch()}};tm.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();tm.blur()}};const cb=el("button","scol");cb.type="button";cb.innerHTML=IC.chev;cb.setAttribute("aria-expanded",String(!COLS[sec.id]));cb.setAttribute("aria-label",(COLS[sec.id]?"Expand ":"Collapse ")+sec.label);cb.title=COLS[sec.id]?"Expand":"Collapse";cb.onclick=()=>toggleSec(sec.id);
-  const ib=el("button","sinf");ib.type="button";ib.innerHTML=IC.info;ib.setAttribute("aria-label","Counts for "+sec.label);ib.title="Syllables, lines and words";ib.onclick=e=>{e.stopPropagation();secInfo(sec,ib)};
+  const ib=el("button","sinf");ib.type="button";ib.innerHTML=IC.info;ib.setAttribute("aria-label","Counts for "+sec.label);ib.title="Lines and words";ib.onclick=e=>{e.stopPropagation();secInfo(sec,ib)};
   hl.append(cb,lb,mb,tm);h.append(hl);h.addEventListener("click",e=>{if(document.documentElement.classList.contains("focus")||e.target.closest("button,input,a"))return;toggleSec(sec.id)});
   const st=el("div","st");
   const smb=el("button","lmore smore");smb.type="button";smb.innerHTML=IC.chev;smb.setAttribute("aria-label","Section options");smb.title="Section options";smb.setAttribute("aria-haspopup","menu");smb.setAttribute("aria-expanded","false");smb.onclick=e=>{e.stopPropagation();secMenu(sec,si,smb)};st.append(ib,smb);
@@ -1748,7 +1747,7 @@ const WD={words:null,keys:null,R:null,N:null,M:null,syl:null,sh:{},p:null,ps:nul
 function mpush(m,k,v){let a=m.get(k);if(!a)m.set(k,a=[]);a.push(v)}
 function loadWords(){if(WD.p)return WD.p;WD.p=fetch("data/words.txt").then(r=>{if(!r.ok)throw new Error("words");return r.text()}).then(t=>{const W=new Map(),R=new Map(),N=new Map(),M=new Map();
   t.split("\n").forEach(l=>{const p=l.split("\t");if(p.length<4)return;const e={s:+p[1],r:+p[2],n:+p[3],m:p[4]?+p[4]:-1};W.set(p[0],e);mpush(R,e.r,p[0]);mpush(N,e.n,p[0]);if(e.m>-1)mpush(M,e.m,p[0])});
-  Object.assign(WD,{words:W,R,N,M});refreshSyl();loadSyl()}).catch(e=>{WD.p=null;WD.bad=true;throw e});return WD.p}
+  Object.assign(WD,{words:W,R,N,M})}).catch(e=>{WD.p=null;WD.bad=true;throw e});return WD.p}
 function loadSyl(){if(WD.ps)return WD.ps;WD.ps=fetch("data/syllables.txt").then(r=>r.ok?r.text():"").then(t=>{const m=new Map();t.split("\n").forEach(l=>{const i=l.indexOf("\t");if(i>0)m.set(l.slice(0,i),+l.slice(i+1))});WD.syl=m;refreshSyl()}).catch(()=>{});return WD.ps}
 function shard(kind,w){const c=/^[a-z]/.test(w)?w[0]:"0",k=kind+"-"+c;if(!WD.sh[k])WD.sh[k]=fetch("data/"+k+".json").then(r=>r.ok?r.json():{}).catch(e=>{delete WD.sh[k];throw e});return WD.sh[k]}
 function refreshSyl(){ed.querySelectorAll(".ln").forEach(r=>{const t=r.querySelector(".lt"),s=r.querySelector(".sy");if(t&&s){const n=sylLine(t.value);s.textContent=n?String(n):""}})}
@@ -1787,7 +1786,7 @@ function show(q){const c=CACHE[q];if(!c||!c[TAB])return;showData(q,TAB,c[TAB],c.
 function showData(q,tab,d,syl,partial,note){const r=$("wres");
  const empty=tab==="def"?!arr(d).length:tab==="rhyme"?!(arr(d.rhymes).length||arr(d.near).length||arr(d.multi).length):!(arr(d.syn).length||arr(d.ant).length);
  if(partial&&empty)return;r.textContent="";
- const h=el("div","wh");h.append(el("b","",q));if(syl)h.append(el("span","",syl+" syllable"+(syl===1?"":"s")));r.append(h);if(note)r.append(el("p","wmsg",note));
+ const h=el("div","wh");h.append(el("b","",q));r.append(h);if(note)r.append(el("p","wmsg",note));
  if(tab==="rhyme"){chips("Longer rhymes",d.multi,r);chips("Rhymes",d.rhymes,r);chips("Near rhymes",d.near,r)}
  else if(tab==="syn"){chips("Similar words",d.syn,r);chips("Opposites",d.ant,r)}
  else if(!empty){const ul=el("ul","defs");arr(d).forEach(x=>{const li=el("li");if(x.pos)li.append(el("i","",x.pos));li.append(document.createTextNode(x.meaning));if(x.example)li.append(el("q","",x.example));ul.append(li)});r.append(ul)}
@@ -2254,8 +2253,7 @@ if(window.GSYNC||GMODE){const v=document.getElementById("appver");if(v)v.textCon
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!pop.hidden){e.stopPropagation();close()}},true);
  pop.addEventListener("click",e=>{if(e.target.closest("#thbtn,#setbtn")){pop.hidden=true;tr.forEach(x=>x.setAttribute("aria-expanded","false"))}});
  addEventListener("resize",()=>{if(!pop.hidden&&from)place(from)});
- const sw=$("sylsw");function setSyl(on){document.documentElement.classList.toggle("nosyl",!on);sw.setAttribute("aria-checked",String(on));ls("lyricbuilder.syl",on?"1":"0")}
- sw.onclick=()=>setSyl(sw.getAttribute("aria-checked")!=="true");setSyl(ls("lyricbuilder.syl")!=="0");
+ document.documentElement.classList.add("nosyl");
  document.querySelectorAll(".lcrow").forEach(r=>{const m=r.dataset.m,de=document.documentElement,cus=r.querySelector("input");
   function set(c,save){de.classList.toggle("lyc"+m,!!c);if(c)de.style.setProperty("--lyc-"+m,c);if(save!==false)ls("lyricbuilder.lyc"+m,c);
    let hit=false;r.querySelectorAll("button").forEach(b=>{const on=b.dataset.c.toLowerCase()===String(c).toLowerCase();if(on)hit=true;b.setAttribute("aria-pressed",String(on))});

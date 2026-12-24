@@ -18,7 +18,7 @@
 /* VOICE: a quiet working notebook for a songwriter; the words are the loudest thing on screen
    IDEA: a lyric sheet on a music stand, its sections tabbed like a setlist
    PICTURE: the sheet itself, lines set large in a book face, syllable counts in the margin
-   COLOUR and TYPE: Data Broker's 35 theme palettes, each with its own title and lyric fonts; Schibsted Grotesk for controls
+   COLOUR and TYPE: the Theme Kit's theme palettes, each with its own title and lyric fonts; Schibsted Grotesk for controls
    LAYOUT: sheet left, word tools right when wide; on a phone a bottom bar and a pull-up word sheet */
 :root{--bg:#DEDDD8;--surface:#EFEFEC;--ink:#2B2C30;--mute:#5B5D63;--line:#C2C1BB;--accent:#F26522;--ok:#186A33;--warn:#7A5C00;--danger:#B3261E;--on-accent:#2B2C30;--k1:#F26522;--k2:#2E6DB4;--k3:#F4C20D;--k4:#2EB04F;color-scheme:light}
 *,*::before,*::after{box-sizing:border-box;min-width:0}
@@ -182,7 +182,7 @@ svg{flex:none}
 #bktext{width:100%;min-height:90px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:10px;font-size:13px}
 label{display:block;font-size:14px;font-weight:600;margin:12px 0 6px}
 
-/* theme picker (from Data Broker) */
+/* theme picker */
 .thg{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
 .thg button{display:block;padding:0;border-radius:12px;border:2px solid var(--line);background:var(--surface);overflow:hidden;text-align:left;font-weight:600;font-size:12px;line-height:1.25}
 .thg button[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 35%,transparent)}
@@ -677,7 +677,7 @@ main.sheet .ln{grid-template-columns:minmax(0,1fr) auto 42px!important}
 .imopts label{display:inline-flex;align-items:center;gap:6px;font-size:15px;margin-right:14px}
 .imopts{justify-content:flex-start;gap:4px 18px}.imopts label{margin:0;cursor:pointer;font-weight:600}.imopts input[type=radio]{all:revert;width:18px;height:18px;margin:0;accent-color:var(--accent);flex:none}
 .pacts{flex-wrap:wrap}.pact{min-width:0}
-/* Lyric Lookup button in word tools; bold search */
+/* Wizard button in word tools; bold search */
 .lylook{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:42px;margin:0 0 10px;border:1.5px solid var(--accent);border-radius:12px;background:color-mix(in srgb,var(--accent) 12%,var(--surface));color:var(--ink);font:700 14px/1 var(--hf),system-ui,sans-serif;cursor:pointer}
 .lylook svg{width:18px;height:18px}
 .lylook:hover{background:color-mix(in srgb,var(--accent) 22%,var(--surface))}
@@ -763,7 +763,7 @@ body>.lact.open .lmvr{grid-template-columns:1fr 1fr!important;gap:6px}
 body>.lact.open .lmvr .mvb{flex-direction:row!important;justify-content:flex-start!important;gap:10px!important;height:46px!important;padding:0 12px!important}
 body>.lact.open .lmvr .mvb small{font:600 14px/1.1 system-ui,sans-serif!important;color:var(--ink)!important;text-align:left}
 body>.lact.open .lmvr .mvb:disabled small{color:var(--mute)!important}
-/* Lyric Wizard toggle */
+/* Wizard button toggle */
 html.nowiz .lylook{display:none!important}
 /* section header: small info next to the name, one options button */
 .sinf{width:26px;height:26px;min-width:26px;padding:0;border:0;border-radius:999px;background:transparent;color:var(--mute);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
@@ -891,10 +891,10 @@ html[data-scheme="frostywheat"] main.sheet,html[data-scheme="frostywheat"] #side
 html[data-scheme="frostywheat"] .sec{padding-top:12px!important}
 html[data-scheme="frostywheat"] .lab{background-size:170px 10px!important;padding-top:5px!important}
 .imact{gap:8px}.imact #imdo{flex:1}
-/* lyric buddy: example text and an always-visible Clear */
+/* Wizard: example text and an always-visible Clear */
 #imtext::placeholder{color:var(--mute);opacity:.55;font-style:italic}
 .wzc h3 .imclr{margin-left:auto;min-height:34px;padding:0 14px;font-size:13px}
-/* lyric buddy: destination as two buttons */
+/* Wizard: destination as two buttons */
 .imseg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 8px}
 .imseg label{position:relative;display:block;cursor:pointer}
 .imseg input{position:absolute;opacity:0;pointer-events:none}
@@ -1330,13 +1330,14 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.</pre></details>
 </div>
 <div class="toast" id="toast" role="status"></div>
 
-<script>
+<script>try{const L=localStorage,old=[];for(let i=0;i<L.length;i++){const k=L.key(i);const P="lyric"+"builder.";/* settings saved before the rename: move them to the new names once */if(k&&k.indexOf(P)===0)old.push(k)}old.forEach(k=>{const n="lyricpal."+k.slice(13);if(L.getItem(n)===null)L.setItem(n,L.getItem(k));L.removeItem(k)})}catch(e){}
+
 var THEMES=[["dreamcast","Dreamcaster",1,"#DEDDD8","#EFEFEC","#2B2C30","#5B5D63","#C2C1BB","#F26522","#186A33","#7A5C00","#B3261E","#2B2C30",["#C9C8C3","#C9C8C3","#C9C8C3","#C9C8C3"],"#A3390A",["#F26522","#2E6DB4","#F4C20D","#2EB04F"]],["snes","SMES",1,"#C9C9D1","#DCDCE3","#2A2933","#4E4D5A","#A9A9B6","#4F43AE","#0B5C2E","#5E4800","#96190F","#ECECFA",["#4F43AE","#4F43AE","#B5B6E4","#B5B6E4"],null,["#4F43AE","#B5B6E4","#5F5E6B","#2E2672"]],["gameboy","Game Kid",1,"#C2C2BC","#D5D5CF","#1B1F4A","#45485E","#A8A8A1","#87194A","#24561C","#5F4A00","#87194A","#F2F2EC",["#9A2257","#9A2257","#8BAC0F","#306230"],null,["#87194A","#8BAC0F","#1B1F4A","#306230"]],["n64","M64",0,"#36373A","#434448","#F2F2F2","#C3C5C9","#5C5E63","#6AAAFF","#4BD873","#FFC425","#FF8A94","#16181B",["#0057B8","#009E3D","#FFC425","#E4002B"],null,["#4A90E8","#1FB34D","#FFC425","#E4002B"]],["playstation","PlayArea",0,"#2E2F33","#3A3B40","#EDEDEF","#B8B9BF","#55565C","#86A6E0","#52CC9F","#E596C6","#FF7A70","#16171A",["#7B9CD6","#3EB489","#D686B5","#E5473E"],null,["#7B9CD6","#3EB489","#D686B5","#E5473E"]],["virtualboy","Virtual Kid",0,"#000000","#140000","#FF4040","#E03030","#4A0000","#FF0000","#FF9090","#FF6A2A","#FF3A88","#000000",["#B30000","#FF0000","#5A0000","#FF4040"],null,["#FF0000","#7A0000","#4A4A4E","#FF5050"]],["gamecube","GameSquared",0,"#111015","#211D33","#ECEDF1","#BFC2CA","#3E3866","#9A8CF0","#6FD68E","#F2C94C","#FF7A6E","#111015",["#5A4FA0","#C9CCD1","#1A1A1D","#9A8CF0"],null,["#6A5ACD","#C9CCD1","#9A8CF0","#8E9198"]],["xbox","Box",0,"#0E2615","#16361F","#EAF7EC","#A9CDB2","#2B5A37","#9BF00B","#7CEB9A","#F2D03A","#FF7468","#0E2615",["#9BF00B","#2E7D32","#6FD34A","#1E5A2A"],null,["#9BF00B","#2E7D32","#6FD34A","#57B947"]],["xbox360","Box 720",1,"#EFEFED","#FFFFFF","#1C1D1F","#505357","#D3D4D1","#6CC417","#1E6B2E","#A34A00","#B3261E","#1C1D1F",["#7ED321","#FF7A00","#7ED321","#FF7A00"],"#2D7413",["#7ED321","#FF7A00","#A8E063","#FFB066"]],["frostywheat","FrostyWheat",0,"#1E140C","#2A1C11","#FBF4E8","#CDB592","#4A3521","#7FB3F0","#8CCB7E","#E6B860","#F08A6A","#10233A",["#1D5FAF","#C8862E","#7A4A1E","#5C8FD6"],null,["#C8862E","#1D5FAF","#7A4A1E","#5C8FD6"]],["gravy","Gravy",0,"#24160B","#352113","#F4E4C9","#C5A47F","#5A3B22","#C9853A","#9CC46A","#E6AE52","#E8613F","#1A0F06",["#C9853A","#8B5A2B","#E0AC66","#6E4320"],null,["#C9853A","#8B5A2B","#E0AC66","#F2D7A6"]],["jammy","Jammy",1,"#FFF3E6","#FFFFFF","#3B0A24","#8C5470","#F1D0DC","#C8164A","#3E9A5C","#DD8F12","#B3122E","#FFFFFF",["#C8164A","#6B2C91","#E8467C","#F29E38"],null,["#C8164A","#6B2C91","#E8467C","#F29E38"]],["thecount","TheCount",0,"#0A0406","#16090D","#F1E4E6","#A98B92","#3A1820","#C1121F","#7FB77E","#D9A441","#FF4757","#FFFFFF",["#C1121F","#7A1230","#8E7CC3","#D8C9A3"],null,["#C1121F","#7A1230","#8E7CC3","#D8C9A3"]],["startrek","Star Walk",0,"#000000","#121216","#E2E2E6","#B3B3BC","#33333D","#FFCC66","#7ED6A0","#FFCC99","#E07A7A","#000000",["#FFCC66","#CC6666","#9999FF","#FFCC99"],null,["#FFCC66","#CC6666","#9999FF","#FFCC99"]],["lcars","Star Walk Computer",0,"#06121A","#0B1C26","#D8F3EE","#7FAFAA","#1F4A52","#2FD5C3","#9BE564","#F2C14E","#FF5A7A","#04161A",["#2FD5C3","#5BA8FF","#9BE564","#0B1C26"],null,["#2FD5C3","#5BA8FF","#9BE564","#FF5A7A"]],["fallout","Falling Out",0,"#010A04","#05180B","#3CFF7C","#25B856","#0E4420","#1AFF6E","#B6FFB0","#E8FF6A","#FF7A6A","#010A04",["#1AFF6E","#12B84E","#0B7A33","#B6FFB0"],null,["#1AFF6E","#12B84E","#7DFFA8","#0B8A3A"]],["wow","WoWed",0,"#110C06","#1F160B","#F2E4C4","#BEA87C","#4A3718","#FFD100","#4CD964","#FF8000","#E8564B","#1F160B",["#FFD100","#A335EE","#0070DD","#FF8000"],null,["#FFD100","#A335EE","#0070DD","#FF8000"]],["magicalpotter","Wizard",0,"#0D0A16","#1A1526","#F1E7D0","#B5A788","#3B3150","#D3A625","#3FA568","#E1B12C","#D2232A","#1A1205",["#AE0001","#1A6B3A","#2F5DA8","#ECB939"],null,["#AE0001","#1A6B3A","#2F5DA8","#ECB939"]],["scroll","Scroll",1,"#CDB27A","#F3E4BC","#3A2814","#6B5230","#BF9E62","#8C3B1E","#2E6A2E","#7E5200","#A1201C","#FFF6DD",["#8C3B1E","#A1201C","#5A3A1A","#C9A04D"],null,["#8C3B1E","#5A3A1A","#A1201C","#9C7A3C"]],["midnight","Midnight",0,"#0C1217","#151D25","#E8EDF1","#93A1AE","#2A3641","#7C95FF","#5CD08F","#F0B35A","#FF7A72","#0C1217",["#7C95FF","#5CD08F","#F0B35A","#FF7A72"],null,["#7C95FF","#5CD08F","#F0B35A","#FF7A72"]],["synthwave","Synthwave",0,"#130A22","#1E1233","#F3E9FF","#B4A2D4","#3A2A5A","#FF4FAE","#2EE6D6","#FFB86B","#FF6E6E","#130A22",["#FF4FAE","#2EE6D6","#FFB86B","#FF6E6E"],null,["#FF4FAE","#2EE6D6","#FFB86B","#FF6E6E"]],["dracula","Zombie",0,"#0B0807","#17110E","#E6DACA","#8F8070","#33261F","#C8352B","#8FA35A","#E0A040","#E0453A","#FFF2E6",["#C8352B","#3A2A20","#E0A040","#6B0F0C"],null,["#C8352B","#3A2A20","#E0A040","#6B0F0C"]],["nord","Nord",0,"#242933","#2E3440","#ECEFF4","#A3ACBD","#434C5E","#88C0D0","#A3BE8C","#EBCB8B","#E78A91","#242933",["#88C0D0","#A3BE8C","#EBCB8B","#E78A91"],null,["#88C0D0","#A3BE8C","#EBCB8B","#E78A91"]],["solarized","Solarized Dark",0,"#002129","#073642","#EEE8D5","#93A1A1","#1C4B56","#3E9FE6","#9BB000","#D9A200","#FF7470","#002129",["#3E9FE6","#9BB000","#D9A200","#FF7470"],null,["#3E9FE6","#9BB000","#D9A200","#FF7470"]],["monokai","Monokai",0,"#1E1F1B","#272822","#F8F8F2","#A8A698","#3E3D32","#66D9EF","#A6E22E","#E6DB74","#FF5C93","#1E1F1B",["#66D9EF","#A6E22E","#E6DB74","#FF5C93"],null,["#66D9EF","#A6E22E","#E6DB74","#FF5C93"]],["gruvbox","Gruvbox",0,"#1D2021","#282828","#EBDBB2","#A89984","#3C3836","#FE8019","#B8BB26","#FABD2F","#FF6B57","#1D2021",["#FE8019","#B8BB26","#FABD2F","#FF6B57"],null,["#FE8019","#B8BB26","#FABD2F","#FF6B57"]],["ocean","Deep Ocean",0,"#07141C","#0E1F2A","#E2F1F8","#8FB0C0","#1F3A4A","#2CC5E8","#4FE0A6","#F7C66A","#FF7A7A","#07141C",["#2CC5E8","#4FE0A6","#F7C66A","#FF7A7A"],null,["#2CC5E8","#4FE0A6","#F7C66A","#FF7A7A"]],["forest","Forest",0,"#0E1510","#162019","#E5EFE6","#98AD9C","#2A3A2D","#6BD08A","#B5E35C","#E9C46A","#F08A7A","#0E1510",["#6BD08A","#B5E35C","#E9C46A","#F08A7A"],null,["#6BD08A","#B5E35C","#E9C46A","#F08A7A"]],["forestrain","Forest Rain",0,"#0C1512","#13201B","#E3EDE7","#93A89C","#263830","#7FC8A9","#9ED36A","#E2C26B","#EE8B7B","#0C1512",["#7FC8A9","#2C4A3E","#8FB8DE","#9ED36A"],null,["#7FC8A9","#9ED36A","#8FB8DE","#E2C26B"]],["amber","Amber CRT",0,"#0C0800","#181104","#FFD58A","#B88A3E","#3A2A0C","#FFB000","#D6F07A","#FFE08A","#FF7A5C","#0C0800",["#FFB000","#D6F07A","#FFE08A","#FF7A5C"],null,["#FFB000","#D6F07A","#FFE08A","#FF7A5C"]],["terminal","Terminal",0,"#020A04","#08140B","#9CFFB0","#4FA866","#16351E","#33FF66","#B6FF8A","#E6FF66","#FF6B6B","#020A04",["#33FF66","#B6FF8A","#E6FF66","#FF6B6B"],null,["#33FF66","#B6FF8A","#E6FF66","#FF6B6B"]],["sakura","Sakura Night",0,"#1A1116","#251920","#F7E8EF","#BCA0AE","#40293A","#FF8FC0","#7EDCB5","#F5C77A","#FF6B7A","#1A1116",["#FF8FC0","#7EDCB5","#F5C77A","#FF6B7A"],null,["#FF8FC0","#7EDCB5","#F5C77A","#FF6B7A"]],["contrast","High Contrast",1,"#FFFFFF","#FFFFFF","#000000","#333333","#000000","#000000","#0B6B2E","#7A5200","#A3160E","#FFFFFF",["#000000","#555555","#999999","#000000"],null,["#000000","#4D4D4D","#8C8C8C","#262626"]],["winter","Winter",1,"#E6EEF6","#F7FAFD","#14283C","#556B80","#C3D3E3","#2C6CB0","#2F8F6A","#9A6A10","#B83A3A","#FFFFFF",["#2C6CB0","#9CC3E8","#FFFFFF","#556B80"],null,["#2C6CB0","#2F8F6A","#9A6A10","#B83A3A"]],["spring","Spring",1,"#EEF5E8","#FBFDF8","#1E2A1A","#5C6E55","#CFE0C4","#C8457A","#3F8F3A","#A0700C","#B8323A","#FFFFFF",["#C8457A","#8CC46A","#F6C9DA","#3F8F3A"],null,["#C8457A","#3F8F3A","#A0700C","#B8323A"]],["summer","Summer",1,"#FFF3DE","#FFFBF3","#2A1E10","#6E5A42","#EBD8B8","#E06A1A","#1E8C8C","#A06A00","#C0392B","#FFFFFF",["#E06A1A","#FFC94A","#3AB5C8","#1E8C8C"],null,["#E06A1A","#1E8C8C","#A06A00","#C0392B"]],["fall","Fall",0,"#1E140E","#2A1C13","#F3E6D6","#BFA68C","#4A3424","#E87A2C","#B5B04A","#E8B04A","#E05A44","#1E140E",["#E87A2C","#C2452A","#E8B04A","#7A4A2A"],null,["#E87A2C","#B5B04A","#E8B04A","#E05A44"]],["daylight","Daylight",1,"#E9EEF2","#F7F9FA","#101820","#52606D","#C5CFD8","#2347E0","#1F7A4D","#9A5B00","#B3261E","#FFFFFF",["#2347E0","#1F7A4D","#9A5B00","#B3261E"],null,["#2347E0","#1F7A4D","#9A5B00","#B3261E"]],["console","Console Gray",1,"#D9D7DE","#ECEBEF","#1C1A22","#55525F","#B9B6C2","#5B48C2","#176B3B","#8F5A00","#B3261E","#FFFFFF",["#5B48C2","#176B3B","#8F5A00","#B3261E"],null,["#5B48C2","#176B3B","#8F5A00","#B3261E"]],["matrix","Motherboard",0,"#000000","#020A03","#B8FFC4","#3DBA5A","#0F3D18","#00FF41","#5CFF8A","#D7FF5C","#FF5C5C","#000000",["#00FF41","#008F11","#003B00","#B8FFC4"],null,["#00FF41","#008F11","#5CFF8A","#003B00"]]];
 (function(){var css="",i;for(i=0;i<THEMES.length;i++){var t=THEMES[i];
 css+='html:root[data-scheme="'+t[0]+'"]{--bg:'+t[3]+';--surface:'+t[4]+';--ink:'+t[5]+';--mute:'+t[6]+';--line:'+t[7]+';--accent:'+t[8]+';--ok:'+t[9]+';--warn:'+t[10]+';--danger:'+t[11]+';--on-accent:'+t[12]+(t[14]?';--atext:'+t[14]:'')+';--k1:'+t[15][0]+';--k2:'+t[15][1]+';--k3:'+t[15][2]+';--k4:'+t[15][3]+';color-scheme:'+(t[2]?"light":"dark")+'}';}
 var s=document.createElement("style");s.textContent=css;document.head.appendChild(s);
 window.setScheme=function(id){var t=THEMES.filter(function(x){return x[0]===id})[0]||THEMES[0];document.documentElement.setAttribute("data-scheme",t[0]);if(t[2])document.documentElement.setAttribute("data-light","");else document.documentElement.removeAttribute("data-light");var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",t[4]);return t};
-var id="dreamcast";try{id=localStorage.getItem("lyricbuilder.theme")||id}catch(e){}setScheme(id)})();
+var id="dreamcast";try{id=localStorage.getItem("lyricpal.theme")||id}catch(e){}setScheme(id)})();
 
 var FONTS={forestrain:["Cormorant Garamond","Lora"],matrix:["Share Tech Mono","Share Tech Mono"],dreamcast:["Exo 2","Newsreader"],snes:["Silkscreen","Pixelify Sans",.95],gameboy:["Pixelify Sans","VT323",1.25],n64:["Bungee","Nunito"],playstation:["Michroma","Barlow"],virtualboy:["VT323","Share Tech Mono"],gamecube:["Audiowide","Quicksand"],xbox:["Rajdhani","Titillium Web"],xbox360:["Saira","Saira"],
 frostywheat:["Roboto Slab","Lora"],gravy:["Rye","Crimson Pro"],jammy:["Fredoka","Nunito"],thecount:["Cinzel","Cormorant Garamond",1.1],startrek:["Antonio","Barlow Condensed",1.05],lcars:["Rajdhani","IBM Plex Mono",1.05],fallout:["Share Tech Mono","VT323",1.25],wow:["Cinzel","EB Garamond",1.05],magicalpotter:["IM Fell English SC","IM Fell English"],scroll:["IM Fell English","IM Fell English"],
@@ -1350,7 +1351,7 @@ function applyFonts(id){var f=FONTS[id]||FONTS.dreamcast,r=document.documentElem
 <script>
 {
 const $=id=>document.getElementById(id);
-const KEY="lyricbuilder.v1";
+const KEY="lyricpal.v1";
 const LABELS=["Intro","Verse","Pre-Chorus","Chorus","Post-Chorus","Hook","Refrain","Bridge","Breakdown","Interlude","Instrumental","Rap","Spoken","Ad-libs","Tag","Outro"];
 const SV=p=>'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';
 const IC={
@@ -1438,16 +1439,16 @@ function find(lid){const s=song();for(let si=0;si<s.sections.length;si++){const 
 function allLines(){const a=[];song().sections.forEach(sec=>sec.lines.forEach(ln=>a.push(ln)));return a}
 function fmt(d){if(!d||!isFinite(d))return"Memo";d=Math.round(d);return Math.floor(d/60)+":"+String(d%60).padStart(2,"0")}
 
-let COLS={};try{COLS=JSON.parse(ls("lyricbuilder.col"))||{}}catch(e){COLS={}}
+let COLS={};try{COLS=JSON.parse(ls("lyricpal.col"))||{}}catch(e){COLS={}}
 {const r0=render;render=function(f,c){const v=r0(f,c);colAllUpd();return v}}
 $("colall").onclick=colAll;
-function toggleSec(id){if(COLS[id])delete COLS[id];else COLS[id]=1;ls("lyricbuilder.col",JSON.stringify(COLS));const f=ACTIVE&&find(ACTIVE);if(COLS[id]&&f&&f.sec.id===id){ACTIVE=null}render()}
+function toggleSec(id){if(COLS[id])delete COLS[id];else COLS[id]=1;ls("lyricpal.col",JSON.stringify(COLS));const f=ACTIVE&&find(ACTIVE);if(COLS[id]&&f&&f.sec.id===id){ACTIVE=null}render()}
 function colAllUpd(){const b=$("colall");if(!b)return;const s=song(),all=s&&s.sections.length&&s.sections.every(x=>COLS[x.id]);
  b.innerHTML=all?SV('<path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/>'):SV('<path d="m7 20 5-5 5 5"/><path d="m7 4 5 5 5-5"/>');
  const t=all?"Expand all sections":"Collapse all sections";b.title=t;b.setAttribute("aria-label",t);b.disabled=!(s&&s.sections.length)}
 function colAll(){const s=song();if(!s)return;const all=s.sections.every(x=>COLS[x.id]);
  if(all)s.sections.forEach(x=>delete COLS[x.id]);else{s.sections.forEach(x=>COLS[x.id]=1);ACTIVE=null}
- ls("lyricbuilder.col",JSON.stringify(COLS));render()}
+ ls("lyricpal.col",JSON.stringify(COLS));render()}
 function mergeSec(si,dir){const s=song(),A=s.sections,j=dir<0?si-1:si+1;if(j<0||j>=A.length)return;const top=A[Math.min(si,j)],bot=A[Math.max(si,j)];
  const keep=l=>l.text.trim()||(l.clips&&l.clips.length);let lines=top.lines.filter(keep).concat(bot.lines.filter(keep));if(!lines.length)lines=[newLine("")];
  top.lines=lines;if(/^\?+$/.test(top.label)&&!/^\?+$/.test(bot.label))top.label=bot.label;if(!top.time&&bot.time)top.time=bot.time;A.splice(A.indexOf(bot),1);touch();render();toast(bot.label+" merged into "+top.label,"Undo",()=>$("undobtn").click())}
@@ -1509,7 +1510,7 @@ function render(fid,caret){
 
 /* ---------- chords + tablature per section ---------- */
 const CH_ROOTS=["C","C#","D","Eb","E","F","F#","G","Ab","A","Bb","B"],CH_Q=[["","Major"],["m","Minor"],["5","Power"],["7","7"],["maj7","Maj7"],["m7","m7"],["sus2","sus2"],["sus4","sus4"],["add9","add9"],["6","6"],["m6","m6"],["9","9"],["dim","dim"],["aug","aug"]];
-function tabTemplate(){let notes="E2 A2 D3 G3 B3 E4";try{const S=window.TUNSETS,k=+(localStorage.getItem("lyricbuilder.tuning")||0);if(S&&S[k])notes=S[k][1]}catch(e){}
+function tabTemplate(){let notes="E2 A2 D3 G3 B3 E4";try{const S=window.TUNSETS,k=+(localStorage.getItem("lyricpal.tuning")||0);if(S&&S[k])notes=S[k][1]}catch(e){}
  let n=notes.split(" ").map(s=>s.replace(/\d+$/,"")).reverse();if(n.length>1&&n[0]===n[n.length-1])n[0]=n[0].toLowerCase();const w=Math.max(...n.map(x=>x.length));
  return n.map(x=>x.padEnd(w)+"|"+"-".repeat(32)+"|").join("\n")}
 function extrasEl(sec){const RO=document.documentElement.classList.contains("focus"),x=el("div","sx");const ch=sec.chords||[];
@@ -1623,7 +1624,7 @@ function moveLine(id,how,keep){const f=find(id);if(!f)return;const A=f.s.section
  else if(how==="down"){if(li<sec.lines.length-1){sec.lines.splice(li+1,0,sec.lines.splice(li,1)[0])}else if(f.si<A.length-1){out();dest=A[f.si+1];dest.lines.unshift(f.ln)}else return}
  else if(how==="prev"){if(f.si<1)return;out();dest=A[f.si-1];dest.lines.push(f.ln)}
  else if(how==="next"){if(f.si>=A.length-1)return;out();dest=A[f.si+1];dest.lines.unshift(f.ln)}
- if(dest){const e=dest.lines.filter(l=>!l.text.trim()&&!(l.clips&&l.clips.length)&&l!==f.ln);if(e.length&&dest.lines.length>1)dest.lines=dest.lines.filter(l=>!e.includes(l));if(COLS[dest.id]){delete COLS[dest.id];ls("lyricbuilder.col",JSON.stringify(COLS))}}
+ if(dest){const e=dest.lines.filter(l=>!l.text.trim()&&!(l.clips&&l.clips.length)&&l!==f.ln);if(e.length&&dest.lines.length>1)dest.lines=dest.lines.filter(l=>!e.includes(l));if(COLS[dest.id]){delete COLS[dest.id];ls("lyricpal.col",JSON.stringify(COLS))}}
  closeLineMenu();ACTIVE=null;touch();render();const r=document.querySelector('.ln[data-l="'+id+'"]');if(r){r.classList.add("moved");setTimeout(()=>r.classList.remove("moved"),1200);const b=r.getBoundingClientRect();
   if(b.top<70||b.bottom>innerHeight-80){lineMenu.quiet=Date.now()+500;r.scrollIntoView({block:"center"})}
   if(keep){const m=r.querySelector(".lmore");if(m){lineMenu.quiet=Date.now()+500;lineMenu(r,r.querySelector(".lact"),m)}}}
@@ -1664,7 +1665,14 @@ function copy(txt,msg){function fb(){const a=document.createElement("textarea");
  try{navigator.clipboard.writeText(txt).then(()=>toast(msg),fb)}catch(e){fb()}}
 
 /* ---------- voice memos ---------- */
-function idb(){return new Promise((res,rej)=>{try{const r=indexedDB.open("lyricbuilder",1);r.onupgradeneeded=()=>r.result.createObjectStore("clips");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}})}
+let IDBP=null;
+function idb(){return IDBP||(IDBP=new Promise((res,rej)=>{try{let fresh=false;const r=indexedDB.open("lyricpal",1);r.onupgradeneeded=()=>{fresh=true;r.result.createObjectStore("clips")};r.onsuccess=()=>{const db=r.result;if(!fresh)return res(db);moveOldClips(db).then(()=>res(db),()=>res(db))};r.onerror=()=>{IDBP=null;rej(r.error)}}catch(e){IDBP=null;rej(e)}}))}
+/* voice memos saved before the rename lived in a database with the old name: copy them over once, then delete it */
+function moveOldClips(db){const OLD="lyric"+"builder";return new Promise(res=>{let o;try{o=indexedDB.open(OLD)}catch(e){return res()}
+ o.onupgradeneeded=()=>{try{o.transaction.abort()}catch(e){}};o.onerror=()=>res();o.onblocked=()=>res();
+ o.onsuccess=()=>{const od=o.result;if(!od.objectStoreNames.contains("clips")){od.close();try{indexedDB.deleteDatabase(OLD)}catch(e){}return res()}
+  const items=[],tx=od.transaction("clips","readonly"),c=tx.objectStore("clips").openCursor();c.onsuccess=()=>{const cur=c.result;if(cur){items.push([cur.key,cur.value]);cur.continue()}};
+  tx.oncomplete=()=>{od.close();if(!items.length){try{indexedDB.deleteDatabase(OLD)}catch(e){}return res()}const t2=db.transaction("clips","readwrite"),st=t2.objectStore("clips");items.forEach(([k,v])=>st.put(v,k));t2.oncomplete=()=>{try{indexedDB.deleteDatabase(OLD)}catch(e){}res()};t2.onerror=()=>res()};tx.onerror=()=>{od.close();res()}}})}
 function idbDo(mode,fn){return idb().then(db=>new Promise((res,rej)=>{const tx=db.transaction("clips",mode),st=tx.objectStore("clips"),q=fn(st);tx.oncomplete=()=>res(q&&q.result);tx.onerror=()=>rej(tx.error)}))}
 const idbPut=(k,v)=>idbDo("readwrite",s=>s.put(v,k)).then(()=>true,()=>false);
 const idbGet=k=>idbDo("readonly",s=>s.get(k)).catch(()=>null);
@@ -1718,10 +1726,10 @@ function refreshHave(){idb().then(db=>{const tx=db.transaction("clips","readonly
 
 /* ---------- word tools ---------- */
 let SAMPLE=null,TAB="syn",CURQ="",CACHE={},FLY={},COOL=0,VIEW=null;
-const CK="lyricbuilder.words2";
+const CK="lyricpal.words2";
 try{CACHE=JSON.parse(ls(CK))||{}}catch(e){CACHE={}}
 function saveCache(){const k=Object.keys(CACHE);if(k.length>1500)k.sort((a,b)=>(CACHE[a].at||0)-(CACHE[b].at||0)).slice(0,k.length-1500).forEach(x=>delete CACHE[x]);ls(CK,JSON.stringify(CACHE))}
-try{const old=JSON.parse(ls("lyricbuilder.words"));if(old){Object.keys(old).forEach(q=>{const o=old[q];if(!o||CACHE[q])return;CACHE[q]={at:1,syl:o.syl,rhyme:{rhymes:o.rhymes||[],near:o.near||[],multi:o.multi||[]},syn:{syn:o.syn||[],ant:o.ant||[]},def:o.defs||[]}});ls("lyricbuilder.words",null);saveCache()}}catch(e){}
+try{const old=JSON.parse(ls("lyricpal.words"));if(old){Object.keys(old).forEach(q=>{const o=old[q];if(!o||CACHE[q])return;CACHE[q]={at:1,syl:o.syl,rhyme:{rhymes:o.rhymes||[],near:o.near||[],multi:o.multi||[]},syn:{syn:o.syn||[],ant:o.ant||[]},def:o.defs||[]}});ls("lyricpal.words",null);saveCache()}}catch(e){}
 const PR={
  rhyme:q=>'Rhymes for a songwriter. Word: "'+q+'". Reply in exactly this plain format, one field per line, no other text:\nSYLLABLES: number of syllables in the word\nRHYMES: up to 24 perfect rhymes, comma separated, most useful in lyrics first\nNEAR: up to 16 near or slant rhymes, comma separated\nMULTI: up to 8 multi-syllable words or short phrases that rhyme, comma separated\nFor a phrase, rhyme its last word.',
  syn:q=>'Thesaurus for a songwriter. Word: "'+q+'". Reply in exactly this plain format, one field per line, no other text:\nSYLLABLES: number of syllables in the word\nSIMILAR: up to 24 synonyms, comma separated, most singable first\nOPPOSITE: up to 10 antonyms, comma separated',
@@ -1826,9 +1834,9 @@ function songRow(s){const r=el("div","song"+(s.id===ROOT.cur?" cur":"")),o=el("b
  const d=el("button","del","Delete");d.type="button";arm(d,"Delete",()=>delSong(s));
  r.append(o,sel,d);return r}
 function newSongIn(album){const s=blankSong();if(album)s.album=album;ROOT.songs.push(s);ROOT.cur=s.id;ACTIVE=null;persist();closeM();render(s.sections[0].lines[0].id,0);setTimeout(()=>$("title").focus(),50)}
-let ALBC={};try{ALBC=JSON.parse(localStorage.getItem("lyricbuilder.albcol"))||{}}catch(e){ALBC={}}
+let ALBC={};try{ALBC=JSON.parse(localStorage.getItem("lyricpal.albcol"))||{}}catch(e){ALBC={}}
 function albShut(id,hasCur){return id in ALBC?!!ALBC[id]:!hasCur}
-function albTog(id,hasCur){ALBC[id]=!albShut(id,hasCur);try{localStorage.setItem("lyricbuilder.albcol",JSON.stringify(ALBC))}catch(e){}renderLib()}
+function albTog(id,hasCur){ALBC[id]=!albShut(id,hasCur);try{localStorage.setItem("lyricpal.albcol",JSON.stringify(ALBC))}catch(e){}renderLib()}
 function albChev(shut,name,fn){const b=el("button","achev");b.type="button";b.innerHTML=IC.chev;b.setAttribute("aria-expanded",String(!shut));b.setAttribute("aria-label",(shut?"Expand ":"Collapse ")+name);b.onclick=fn;return b}
 function renderLib(focusAlb){const L=$("liblist"),q=$("libq").value.trim().toLowerCase();L.textContent="";
  const match=s=>!q||(s.title||"").toLowerCase().includes(q)||s.sections.some(x=>x.lines.some(l=>l.text.toLowerCase().includes(q)));
@@ -1860,32 +1868,32 @@ function closeM(){if(!OPEN)return;OPEN.classList.remove("on");OPEN=null;try{BACK
 document.querySelectorAll(".modal").forEach(m=>{m.addEventListener("click",e=>{if(e.target===m||e.target.closest("[data-close]"))closeM()})});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(OPEN)closeM();else if($("side").classList.contains("open"))closeSide()}});
 
-/* ---------- themes (from Data Broker) ---------- */
+/* ---------- themes (from the Theme Kit) ---------- */
 (function(){const g=$("thg");let cur=document.documentElement.getAttribute("data-scheme");
  function markT(){[].forEach.call(g.children,b=>b.setAttribute("aria-pressed",String(b.dataset.id===cur)));const t=THEMES.find(x=>x[0]===cur)||THEMES[0];$("thcur").textContent="Now using "+t[1]+(cur==="dreamcast"?" (default)":"")+". Saved on this device, and in your sync if it’s on."+(document.documentElement.classList.contains("noanim")?"":" \u26A1 = animated, uses more battery.")}
  THEMES.slice().sort((a,b)=>a[1].localeCompare(b[1],undefined,{sensitivity:"base"})).forEach(t=>{const b=document.createElement("button");b.type="button";b.dataset.id=t[0];b.setAttribute("aria-label",t[1]);const k=t[13];
   b.innerHTML='<span class="thp" style="background:'+t[3]+'"><i style="background:'+t[4]+'"><b style="background:'+t[8]+'"></b><u style="background:'+k[0]+';--o:'+k[1]+';--w:'+k[2]+';--z:'+k[3]+'"></u></i></span><span class="thn">'+t[1]+(["dreamcast","xbox","synthwave","nord","ocean","sakura","startrek","matrix","winter","spring","fall","gravy","forestrain"].includes(t[0])?'<span class="thbat" title="Animated background: uses more battery" aria-label="uses more battery">\u26A1</span>':'')+'</span>';
-  b.onclick=()=>{cur=t[0];setScheme(cur);ls("lyricbuilder.theme",cur);markT();stamp()};g.append(b)});
+  b.onclick=()=>{cur=t[0];setScheme(cur);ls("lyricpal.theme",cur);markT();stamp()};g.append(b)});
  window.markTheme=()=>{cur=document.documentElement.getAttribute("data-scheme");markT()};
  $("thbtn").onclick=()=>{markT();openM("thm")}})();
 
 /* ---------- toast ---------- */
 function toast(m,act,fn){const t=$("toast");t.textContent="";t.append(el("span","",m));if(act){const b=el("button","",act);b.type="button";b.onclick=()=>{t.classList.remove("on");fn()};t.append(b)}t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),act?6000:2000)}
 
-/* ---------- backup and sync (from Data Broker) ---------- */
-let DB=null,REF=null,DL=null,ASSETS=null,SYNC=ls("lyricbuilder.sync")==="1",pT=0;
+/* ---------- backup and sync ---------- */
+let DB=null,REF=null,DL=null,ASSETS=null,SYNC=ls("lyricpal.sync")==="1",pT=0;
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
-function stamp(){ls("lyricbuilder.t",String(Date.now()));if(SYNC&&REF){clearTimeout(pT);pT=setTimeout(push,1500)}}
-function snapshot(){return{v:1,t:+(ls("lyricbuilder.t")||Date.now()),root:ROOT,theme:document.documentElement.getAttribute("data-scheme")}}
+function stamp(){ls("lyricpal.t",String(Date.now()));if(SYNC&&REF){clearTimeout(pT);pT=setTimeout(push,1500)}}
+function snapshot(){return{v:1,t:+(ls("lyricpal.t")||Date.now()),root:ROOT,theme:document.documentElement.getAttribute("data-scheme")}}
 function note(t){$("syncnote").textContent=t}
 function push(){if(!REF)return;const o=snapshot();REF.set({data:JSON.stringify(o),t:o.t}).then(()=>note("Synced "+when(o.t)),()=>note("Couldn’t sync just now. Your songs are still saved on this device."));uploadPending()}
 async function applyState(o){if(!o||!o.root||!Array.isArray(o.root.songs)||!o.root.songs.length)throw new Error("bad");
  if(o.audio){for(const id of Object.keys(o.audio)){try{const r=await fetch(o.audio[id]);const b=await r.blob();if(await idbPut(id,b))HAVE[id]=1}catch(e){}}}
  if(window.GSYNC&&GSYNC.GD.fileId&&ROOT){const ids=new Set(o.root.songs.map(s=>s.id));const blank=s=>!s.title&&s.sections.every(x=>x.lines.every(l=>!l.text.trim()));ROOT.songs=ROOT.songs.filter(s=>!ids.has(s.id)&&!blank(s)).concat(o.root.songs);const ai=new Set((o.root.albums||[]).map(a=>a.id));ROOT.albums=(ROOT.albums||[]).filter(a=>!ai.has(a.id)).concat(o.root.albums||[]);ROOT.clips=Object.assign({},ROOT.clips||{},o.root.clips||{});if(!ROOT.songs.some(s=>s.id===ROOT.cur))ROOT.cur=o.root.songs[0].id}
  else{ROOT=o.root;ROOT.clips=ROOT.clips||{};ROOT.albums=ROOT.albums||[];if(!ROOT.songs.some(s=>s.id===ROOT.cur))ROOT.cur=ROOT.songs[0].id}
- ls(KEY,JSON.stringify(ROOT));if(window.GSYNC)GSYNC.diff();ls("lyricbuilder.t",String(o.t||Date.now()));if(o.theme){setScheme(o.theme);ls("lyricbuilder.theme",o.theme);markTheme()}ACTIVE=null;SEL=null;render()}
-function enc(o){return"LB1."+btoa(unescape(encodeURIComponent(JSON.stringify(o))))}
-function dec(s){s=String(s).trim().replace(/\s+/g,"");if(s.indexOf("LB1.")===0)s=s.slice(4);return JSON.parse(decodeURIComponent(escape(atob(s))))}
+ ls(KEY,JSON.stringify(ROOT));if(window.GSYNC)GSYNC.diff();ls("lyricpal.t",String(o.t||Date.now()));if(o.theme){setScheme(o.theme);ls("lyricpal.theme",o.theme);markTheme()}ACTIVE=null;SEL=null;render()}
+function enc(o){return"LP1."+btoa(unescape(encodeURIComponent(JSON.stringify(o))))}
+function dec(s){s=String(s).trim().replace(/\s+/g,"");if(/^L[BP]1\./.test(s))s=s.slice(4);return JSON.parse(decodeURIComponent(escape(atob(s))))}
 function toData(b){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(b)})}
 $("bkcopy").onclick=()=>copy(enc(snapshot()),"Backup code copied. Paste it somewhere safe.");
 $("bkshow").onclick=()=>{$("bkin").hidden=false;$("bktext").focus()};
@@ -1902,15 +1910,15 @@ $("bkload").onclick=()=>{$("bkpick").value="";$("bkpick").click()};
 $("bkpick").onchange=function(){const f=this.files&&this.files[0];if(!f)return;const r=new FileReader();
  r.onload=async()=>{try{await applyState(dec(String(r.result)));stamp();toast("Backup file loaded")}catch(e){toast("That file isn’t a Lyric Pal backup.")}};r.onerror=()=>toast("Couldn’t read that file.");r.readAsText(f)};
 function paintSync(){$("syncsw").setAttribute("aria-checked",String(SYNC));$("warnbar").hidden=!!SYNC||!REF}
-function setSync(on){SYNC=on;ls("lyricbuilder.sync",on?"1":"0");paintSync();if(on){note("Syncing…");push()}else{note("Off. Your synced copy was deleted.");if(REF)REF.delete().catch(()=>{})}}
+function setSync(on){SYNC=on;ls("lyricpal.sync",on?"1":"0");paintSync();if(on){note("Syncing…");push()}else{note("Off. Your synced copy was deleted.");if(REF)REF.delete().catch(()=>{})}}
 $("syncsw").onclick=()=>setSync(!SYNC);
 $("setbtn").onclick=()=>openM("setm");$("aboutbtn").onclick=()=>openM("aboutm");document.querySelectorAll("#setpop .pact").forEach(b=>b.addEventListener("click",()=>{const sp=$("setpop");if(sp&&!sp.hidden)setTimeout(()=>{sp.hidden=true},0)}));
 $("warnon").onclick=()=>{if(REF){setSync(true);toast("Sync is on")}else openM("setm")};
 $("reset").onclick=function(){const b=this;if(!b.classList.contains("arm")){b.classList.add("arm");b.textContent="Tap again to erase everything";setTimeout(()=>{b.classList.remove("arm");b.textContent="Clear all saved data"},3000);return}
  b.classList.remove("arm");b.textContent="Clear all saved data";
  Object.values(ROOT.clips).forEach(m=>{if(m.asset&&ASSETS)ASSETS.delete(m.asset).catch(()=>{})});
- ["lyricbuilder.t","lyricbuilder.words"].forEach(k=>ls(k,null));CACHE={};idbClear();HAVE={};
- if(SYNC&&REF)REF.delete().catch(()=>{});SYNC=false;ls("lyricbuilder.sync","0");paintSync();note("Off. Keeps a private copy you can restore on any device where you’re signed in.");
+ ["lyricpal.t","lyricpal.words"].forEach(k=>ls(k,null));CACHE={};idbClear();HAVE={};
+ if(SYNC&&REF)REF.delete().catch(()=>{});SYNC=false;ls("lyricpal.sync","0");paintSync();note("Off. Keeps a private copy you can restore on any device where you’re signed in.");
  const s=blankSong();ROOT={v:1,songs:[s],cur:s.id,clips:{},albums:[]};ls(KEY,JSON.stringify(ROOT));ACTIVE=null;SEL=null;closeM();render();toast("Everything erased")};
 
 if(window.claude&&claude.use){
@@ -1921,8 +1929,8 @@ if(window.claude&&claude.use){
   REF=DB.doc("data/users/"+id+"/state");$("syncrow").hidden=false;paintSync();
   return REF.get().then(snap=>{let d=snap&&typeof snap.data==="function"?snap.data():snap;if(snap&&snap.exists===false)d=null;
    let o=null;try{o=d&&d.data?JSON.parse(d.data):null}catch(e){}
-   const lt=+(ls("lyricbuilder.t")||0),empty=!ls(KEY);
-   if(o&&(SYNC||empty)&&o.t>lt){applyState(o).then(()=>{SYNC=true;ls("lyricbuilder.sync","1");paintSync();note("Synced "+when(o.t));toast("Loaded your synced songs")}).catch(()=>{})}
+   const lt=+(ls("lyricpal.t")||0),empty=!ls(KEY);
+   if(o&&(SYNC||empty)&&o.t>lt){applyState(o).then(()=>{SYNC=true;ls("lyricpal.sync","1");paintSync();note("Synced "+when(o.t));toast("Loaded your synced songs")}).catch(()=>{})}
    else if(o&&!SYNC){$("cloudoffer").hidden=false;$("cloudwhen").textContent="Saved "+when(o.t)+". Restoring replaces what’s on this device.";
     $("cloudrestore").onclick=()=>{applyState(o).then(()=>{$("cloudoffer").hidden=true;setSync(true);toast("Restored and syncing")}).catch(()=>toast("Couldn’t restore that copy"))}}
    else if(SYNC){push()}})})}).catch(()=>{});
@@ -2166,7 +2174,7 @@ async function shareAppLink(){const url=location.origin+location.pathname;try{if
 async function signOutDevice(){gdiff();
  if(!(await uiAsk({title:"Sign out of this device?",body:`<p>This removes your songs and settings from this device and signs it out of Google. Your lyric books stay in Google Drive, and you can sign back in any time. Voice memos are only on this device, so they go too.</p>${GD.pending.length?`<p><b>${GD.pending.length} change${GD.pending.length===1?"":"s"} haven’t reached Drive yet and will be lost.</b></p>`:""}`,ok:"Sign out",danger:true})))return;
  const t=gs.get(GK.token);try{if(t&&t.access)google.accounts.oauth2.revoke(t.access,()=>{})}catch(e){}
- for(const k of Object.values(GK))gs.del(k);ls(KEY,null);ls("lyricbuilder.t",null);try{idbClear()}catch(e){}location.reload()}
+ for(const k of Object.values(GK))gs.del(k);ls(KEY,null);ls("lyricpal.t",null);try{idbClear()}catch(e){}location.reload()}
 
 document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)return;
  switch(b.dataset.act){case "gsign":continueWithGoogle(b);break;case "gnew":createNewFile(b);break;case "gopen":openShared(b);break;case "gretry":location.reload();break;
@@ -2184,9 +2192,9 @@ if(window.GSYNC||GMODE){const v=document.getElementById("appver");if(v)v.textCon
 (function(){const c=$("clock");function tick(){const d=new Date();c.textContent=d.toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"});c.dateTime=d.toISOString();setTimeout(tick,60000-d.getSeconds()*1000-d.getMilliseconds()+50)}tick()})();
 
 /* ---------- resizable word tools ---------- */
-(function(){const sp=$("split"),wrap=document.querySelector(".wrap"),MIN=100,DEF=230;let W=parseFloat(ls("lyricbuilder.sidew"))||DEF;
+(function(){const sp=$("split"),wrap=document.querySelector(".wrap"),MIN=100,DEF=230;let W=parseFloat(ls("lyricpal.sidew"))||DEF;
  function max(){return Math.max(MIN,Math.min(900,wrap.clientWidth-354))}
- function set(v,save){W=Math.round(Math.max(MIN,Math.min(max(),v)));wrap.style.setProperty("--sw",W+"px");sp.setAttribute("aria-valuemin",MIN);sp.setAttribute("aria-valuemax",max());sp.setAttribute("aria-valuenow",W);if(save)ls("lyricbuilder.sidew",String(W))}
+ function set(v,save){W=Math.round(Math.max(MIN,Math.min(max(),v)));wrap.style.setProperty("--sw",W+"px");sp.setAttribute("aria-valuemin",MIN);sp.setAttribute("aria-valuemax",max());sp.setAttribute("aria-valuenow",W);if(save)ls("lyricpal.sidew",String(W))}
  sp.addEventListener("pointerdown",e=>{e.preventDefault();sp.setPointerCapture(e.pointerId);sp.classList.add("drag");document.body.classList.add("resizing");const x0=e.clientX,w0=W;
   const mv=ev=>set(w0+(document.documentElement.classList.contains("lyrleft")?-1:1)*(ev.clientX-x0),false),up=()=>{sp.classList.remove("drag");document.body.classList.remove("resizing");sp.removeEventListener("pointermove",mv);sp.removeEventListener("pointerup",up);sp.removeEventListener("pointercancel",up);set(W,true);ed.querySelectorAll(".lt").forEach(fit)};
   sp.addEventListener("pointermove",mv);sp.addEventListener("pointerup",up);sp.addEventListener("pointercancel",up);sp.addEventListener("lostpointercapture",up,{once:true})});
@@ -2255,28 +2263,28 @@ if(window.GSYNC||GMODE){const v=document.getElementById("appver");if(v)v.textCon
  addEventListener("resize",()=>{if(!pop.hidden&&from)place(from)});
  document.documentElement.classList.add("nosyl");
  document.querySelectorAll(".lcrow").forEach(r=>{const m=r.dataset.m,de=document.documentElement,cus=r.querySelector("input");
-  function set(c,save){de.classList.toggle("lyc"+m,!!c);if(c)de.style.setProperty("--lyc-"+m,c);if(save!==false)ls("lyricbuilder.lyc"+m,c);
+  function set(c,save){de.classList.toggle("lyc"+m,!!c);if(c)de.style.setProperty("--lyc-"+m,c);if(save!==false)ls("lyricpal.lyc"+m,c);
    let hit=false;r.querySelectorAll("button").forEach(b=>{const on=b.dataset.c.toLowerCase()===String(c).toLowerCase();if(on)hit=true;b.setAttribute("aria-pressed",String(on))});
    r.querySelector(".lccus").classList.toggle("on",!!c&&!hit);if(c&&!hit){cus.value=c;r.querySelector(".lccus").style.setProperty("--c",c)}}
   r.querySelectorAll("button").forEach(b=>b.onclick=()=>set(b.dataset.c));cus.oninput=()=>set(cus.value);
-  set(ls("lyricbuilder.lyc"+m)||"",false)});
- (function(){const g=$("lside");if(!g)return;function set(s,save){document.documentElement.classList.toggle("lyrleft",s==="left");g.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.s===s)));if(save)ls("lyricbuilder.lside",s)}
-  g.querySelectorAll("button").forEach(b=>b.onclick=()=>{set(b.dataset.s,true);ed.querySelectorAll(".lt").forEach(fit)});set(ls("lyricbuilder.lside")||"right",false)})();
- const ck=$("clksw");function setClk(on){document.documentElement.classList.toggle("noclock",!on);ck.setAttribute("aria-checked",String(on));ls("lyricbuilder.clock",on?"1":"0")}
- ck.onclick=()=>setClk(ck.getAttribute("aria-checked")!=="true");setClk(ls("lyricbuilder.clock")!=="0");
- const sl=$("seclsw");function setSecl(on){document.documentElement.classList.toggle("nosecln",!on);sl.setAttribute("aria-checked",String(on));ls("lyricbuilder.secl",on?"1":"0")}
- sl.onclick=()=>setSecl(sl.getAttribute("aria-checked")!=="true");setSecl(ls("lyricbuilder.secl")!=="0");
- const wz=$("wizsw");function setWiz(on){document.documentElement.classList.toggle("nowiz",!on);wz.setAttribute("aria-checked",String(on));ls("lyricbuilder.wiz",on?"1":"0")}
- const sd=$("sidesw");function setSide(on){document.documentElement.classList.toggle("noside",!on);sd.setAttribute("aria-checked",String(on));ls("lyricbuilder.side",on?"1":"0");if(!on&&typeof closeSide==="function")closeSide()}
- sd.onclick=()=>setSide(sd.getAttribute("aria-checked")!=="true");setSide(ls("lyricbuilder.side")!=="0");
- wz.onclick=()=>setWiz(wz.getAttribute("aria-checked")!=="true");setWiz(ls("lyricbuilder.wiz")!=="0");
- const as=$("animsw");function setAnim(on){document.documentElement.classList.toggle("noanim",!on);as.setAttribute("aria-checked",String(on));ls("lyricbuilder.anim",on?"1":"0");if(window.bgCheck)bgCheck()}
- const ps=$("plainsw");function setPlain(on){document.documentElement.classList.toggle("plainbg",on);ps.setAttribute("aria-checked",String(on));ls("lyricbuilder.plain",on?"1":"0");if(window.bgCheck)bgCheck()}
- ps.onclick=()=>setPlain(ps.getAttribute("aria-checked")!=="true");setPlain(ls("lyricbuilder.plain")==="1");
- as.onclick=()=>setAnim(as.getAttribute("aria-checked")!=="true");setAnim(ls("lyricbuilder.anim")!=="0")})();
+  set(ls("lyricpal.lyc"+m)||"",false)});
+ (function(){const g=$("lside");if(!g)return;function set(s,save){document.documentElement.classList.toggle("lyrleft",s==="left");g.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.s===s)));if(save)ls("lyricpal.lside",s)}
+  g.querySelectorAll("button").forEach(b=>b.onclick=()=>{set(b.dataset.s,true);ed.querySelectorAll(".lt").forEach(fit)});set(ls("lyricpal.lside")||"right",false)})();
+ const ck=$("clksw");function setClk(on){document.documentElement.classList.toggle("noclock",!on);ck.setAttribute("aria-checked",String(on));ls("lyricpal.clock",on?"1":"0")}
+ ck.onclick=()=>setClk(ck.getAttribute("aria-checked")!=="true");setClk(ls("lyricpal.clock")!=="0");
+ const sl=$("seclsw");function setSecl(on){document.documentElement.classList.toggle("nosecln",!on);sl.setAttribute("aria-checked",String(on));ls("lyricpal.secl",on?"1":"0")}
+ sl.onclick=()=>setSecl(sl.getAttribute("aria-checked")!=="true");setSecl(ls("lyricpal.secl")!=="0");
+ const wz=$("wizsw");function setWiz(on){document.documentElement.classList.toggle("nowiz",!on);wz.setAttribute("aria-checked",String(on));ls("lyricpal.wiz",on?"1":"0")}
+ const sd=$("sidesw");function setSide(on){document.documentElement.classList.toggle("noside",!on);sd.setAttribute("aria-checked",String(on));ls("lyricpal.side",on?"1":"0");if(!on&&typeof closeSide==="function")closeSide()}
+ sd.onclick=()=>setSide(sd.getAttribute("aria-checked")!=="true");setSide(ls("lyricpal.side")!=="0");
+ wz.onclick=()=>setWiz(wz.getAttribute("aria-checked")!=="true");setWiz(ls("lyricpal.wiz")!=="0");
+ const as=$("animsw");function setAnim(on){document.documentElement.classList.toggle("noanim",!on);as.setAttribute("aria-checked",String(on));ls("lyricpal.anim",on?"1":"0");if(window.bgCheck)bgCheck()}
+ const ps=$("plainsw");function setPlain(on){document.documentElement.classList.toggle("plainbg",on);ps.setAttribute("aria-checked",String(on));ls("lyricpal.plain",on?"1":"0");if(window.bgCheck)bgCheck()}
+ ps.onclick=()=>setPlain(ps.getAttribute("aria-checked")!=="true");setPlain(ls("lyricpal.plain")==="1");
+ as.onclick=()=>setAnim(as.getAttribute("aria-checked")!=="true");setAnim(ls("lyricpal.anim")!=="0")})();
 
 /* ---------- lyric text size ---------- */
-(function(){const S={main:parseFloat(ls("lyricbuilder.fs"))||1,focus:parseFloat(ls("lyricbuilder.fsf"))||parseFloat(ls("lyricbuilder.fs"))||1},KEYS={main:"lyricbuilder.fs",focus:"lyricbuilder.fsf"};
+(function(){const S={main:parseFloat(ls("lyricpal.fs"))||1,focus:parseFloat(ls("lyricpal.fsf"))||parseFloat(ls("lyricpal.fs"))||1},KEYS={main:"lyricpal.fs",focus:"lyricpal.fsf"};
  const mode=()=>document.documentElement.classList.contains("focus")?"focus":"main";
  function apply(){const v=S[mode()];document.documentElement.style.setProperty("--lfs",v);$("tfsv").textContent=Math.round(v*100)+"%";$("tfsm").disabled=v<=.7;$("tfsp").disabled=v>=2;ed.querySelectorAll(".lt").forEach(fit)}
  function step(d){const m=mode(),v=Math.max(.7,Math.min(2,Math.round((S[m]+d)*10)/10));S[m]=v;ls(KEYS[m],String(v));apply();if($("setpop").hidden)toast("Text "+Math.round(v*100)+"%")}
@@ -2284,7 +2292,7 @@ if(window.GSYNC||GMODE){const v=document.getElementById("appver");if(v)v.textCon
 
 
 /* ---------- zoom: whole app, Wizard, word tools ---------- */
-(function(){const de=document.documentElement,K={app:"lyricbuilder.zapp",wiz:"lyricbuilder.zwiz",words:"lyricbuilder.zwords"},Z={};
+(function(){const de=document.documentElement,K={app:"lyricpal.zapp",wiz:"lyricpal.zwiz",words:"lyricpal.zwords"},Z={};
  const R={app:[.8,1.5],wiz:[.8,1.6],words:[.8,1.6]};
  function apply(k){const v=Z[k];de.style.setProperty("--z-"+k,String(v));const s=$("zv-"+k);if(s)s.textContent=Math.round(v*100)+"%";
   document.querySelectorAll('[data-z="'+k+'"]').forEach(b=>{b.disabled=(+b.dataset.d<0&&v<=R[k][0])||(+b.dataset.d>0&&v>=R[k][1])});
@@ -2296,9 +2304,9 @@ if(window.GSYNC||GMODE){const v=document.getElementById("appver");if(v)v.textCon
 (function(){const d=document,de=d.documentElement;let ourFs=false;
  $("focbtn").innerHTML=IC.lines;$("bfoc").innerHTML=IC.lines+"<span>Lyrics</span>";$("focx").innerHTML=IC.x+"<span>Exit</span>";$("fgear").innerHTML=IC.gear;
  const AL={left:SV('<path d="M4 6h16M4 10h10M4 14h16M4 18h10"/>'),center:SV('<path d="M4 6h16M7 10h10M4 14h16M7 18h10"/>'),right:SV('<path d="M4 6h16M10 10h10M4 14h16M10 18h10"/>')};
- function setAlign(a){de.setAttribute("data-align",a);ls("lyricbuilder.align",a);d.querySelectorAll(".fal button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.a===a)))}
+ function setAlign(a){de.setAttribute("data-align",a);ls("lyricpal.align",a);d.querySelectorAll(".fal button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.a===a)))}
  d.querySelectorAll(".fal button").forEach(b=>{b.innerHTML=AL[b.dataset.a];b.title=b.getAttribute("aria-label");b.onclick=()=>setAlign(b.dataset.a)});
- setAlign(ls("lyricbuilder.align")||"left");
+ setAlign(ls("lyricpal.align")||"left");
  const isFs=()=>!!(d.fullscreenElement||d.webkitFullscreenElement);
  function enter(){closeSide();if(d.activeElement&&d.activeElement.blur)d.activeElement.blur();de.classList.add("focus");render();if(window.applyTextSize)applyTextSize();try{if(!isFs()){const r=de.requestFullscreen||de.webkitRequestFullscreen;if(r){const p=r.call(de,{navigationUI:"hide"});ourFs=true;if(p&&p.catch)p.catch(()=>{ourFs=false})}}}catch(e){ourFs=false}(window.scrollTo({top:0}),document.querySelector("main.sheet").scrollTop=0)}
  function leave(){de.classList.remove("focus");render();if(window.applyTextSize)applyTextSize();if(ourFs&&isFs()){try{(d.exitFullscreen||d.webkitExitFullscreen).call(d)}catch(e){}}ourFs=false}
@@ -2402,13 +2410,13 @@ if(window.GSYNC||GMODE){const v=document.getElementById("appver");if(v)v.textCon
   o1.start(t);o2.start(t);if(!hold){o1.stop(t+3.3);o2.stop(t+3.3)}voice={g,o:[o1,o2]};btn.classList.add("on");if(!hold)setTimeout(()=>{if(voice&&voice.g===g){voice=null;btn.classList.remove("on")}},3200)}
  function strings(){const box=$("tstr");box.innerHTML="";const notes=SETS[+sel.value][1].split(" ");notes.forEach((s,i)=>{const b=el("button","tsb");b.type="button";const n=m(s);
    b.innerHTML=`<span class="tsn">${notes.length-i}</span><b>${nm(s)}</b><small>${hz(n).toFixed(1)} Hz</small>`;b.setAttribute("aria-label",`String ${notes.length-i}, ${s}`);b.onclick=()=>{if(b.classList.contains("on")&&voice){stopNote();return}play(hz(n),b)};box.append(b)})}
- sel.value=String(+(localStorage.getItem("lyricbuilder.tuning")||0));sel.onchange=()=>{stopNote();localStorage.setItem("lyricbuilder.tuning",sel.value);strings()};strings();
+ sel.value=String(+(localStorage.getItem("lyricpal.tuning")||0));sel.onchange=()=>{stopNote();localStorage.setItem("lyricpal.tuning",sel.value);strings()};strings();
  $("thold").onclick=()=>{hold=!hold;$("thold").setAttribute("aria-pressed",String(hold));stopNote()};$("tstop").onclick=stopNote;
  new MutationObserver(()=>{if(!$("toolm").classList.contains("on"))stopNote()}).observe($("toolm"),{attributes:true,attributeFilter:["class"]});
  dots()})();
 /* ---------- auto scroll in full screen lyrics ---------- */
 (function(){const de=document.documentElement,bars=[...document.querySelectorAll(".ascr")],q=c=>bars.map(b=>b.querySelector(c)),SP=[.25,.5,.75,1,1.25,1.5,2,2.5,3,4],BASE=22;
- let i=+(localStorage.getItem("lyricbuilder.ascr")||3);if(!(i>=0&&i<SP.length))i=3;let on=false,last=0,acc=0,raf=0;
+ let i=+(localStorage.getItem("lyricpal.ascr")||3);if(!(i>=0&&i<SP.length))i=3;let on=false,last=0,acc=0,raf=0;
  const PLAY=SV('<path d="M7 4.5v15l12-7.5z" fill="currentColor"/>'),PAUSE=SV('<path d="M8 5v14M16 5v14" stroke-width="3"/>');
  function ui(){q(".ascp").forEach(pb=>{pb.innerHTML=on?PAUSE:PLAY;pb.setAttribute("aria-label",on?"Pause auto scroll":"Start auto scroll");pb.setAttribute("aria-pressed",String(on))});
   q(".ascv").forEach(v=>v.textContent=SP[i]+"×");q(".ascm").forEach(b=>b.disabled=i===0);q(".ascf").forEach(b=>b.disabled=i===SP.length-1);bars.forEach(b=>b.classList.toggle("on",on))}
@@ -2417,8 +2425,8 @@ if(window.GSYNC||GMODE){const v=document.getElementById("appver");if(v)v.textCon
  function start(){const se=document.scrollingElement;if(se.scrollTop>=se.scrollHeight-innerHeight-1)window.scrollTo(0,0);on=true;last=0;acc=0;ui();raf=requestAnimationFrame(step)}
  function stop(){on=false;cancelAnimationFrame(raf);ui()}
  q(".ascp").forEach(b=>b.onclick=()=>on?stop():start());
- q(".ascm").forEach(b=>b.onclick=()=>{if(i>0)i--;localStorage.setItem("lyricbuilder.ascr",i);ui()});
- q(".ascf").forEach(b=>b.onclick=()=>{if(i<SP.length-1)i++;localStorage.setItem("lyricbuilder.ascr",i);ui()});
+ q(".ascm").forEach(b=>b.onclick=()=>{if(i>0)i--;localStorage.setItem("lyricpal.ascr",i);ui()});
+ q(".ascf").forEach(b=>b.onclick=()=>{if(i<SP.length-1)i++;localStorage.setItem("lyricpal.ascr",i);ui()});
  new MutationObserver(()=>{if(!de.classList.contains("focus")&&on)stop()}).observe(de,{attributes:true,attributeFilter:["class"]});
  document.addEventListener("keydown",e=>{if(de.classList.contains("focus")&&e.key===" "&&!e.target.closest("button,input,textarea")){e.preventDefault();on?stop():start()}});
  let GLIDE=0;
@@ -2429,16 +2437,16 @@ if(window.GSYNC||GMODE){const v=document.getElementById("appver");if(v)v.textCon
  q(".ascu").forEach(b=>{b.innerHTML=SV('<path d="m6 11 6-6 6 6"/><path d="m6 18 6-6 6 6"/>');b.title="Previous section";b.onclick=()=>{const y=scrollY,t=secTops().filter(v=>v<y-6);glide(t.length?t[t.length-1]:0)}});
  q(".ascd").forEach(b=>{b.innerHTML=SV('<path d="m6 6 6 6 6-6"/><path d="m6 13 6 6 6-6"/>');b.title="Next section";b.onclick=()=>{const y=scrollY,t=secTops().find(v=>v>y+6);if(t!=null)glide(t)}});
  /* drag the strip up and down */
- const bar=bars[0],grip=bar.querySelector(".ascg");let pos=parseFloat(localStorage.getItem("lyricbuilder.ascpos"));
+ const bar=bars[0],grip=bar.querySelector(".ascg");let pos=parseFloat(localStorage.getItem("lyricpal.ascpos"));
  function place(){if(!(pos>=0&&pos<=1)){bar.style.top="";bar.classList.remove("placed");return}const hh=bar.offsetHeight,room=Math.max(0,innerHeight-hh-16-56);bar.style.top=(8+room*pos)+"px";bar.classList.add("placed")}
  let drag=null;
  bar.addEventListener("pointerdown",e=>{if(e.target.closest("button"))return;e.preventDefault();const r=bar.getBoundingClientRect();drag={dy:e.clientY-r.top,id:e.pointerId};bar.setPointerCapture(e.pointerId);bar.classList.add("drag")});
  bar.addEventListener("pointermove",e=>{if(!drag||e.pointerId!==drag.id)return;const hh=bar.offsetHeight,room=Math.max(1,innerHeight-hh-16);pos=Math.max(0,Math.min(1,(e.clientY-drag.dy-8)/room));place()});
- const end=e=>{if(!drag)return;drag=null;bar.classList.remove("drag");try{localStorage.setItem("lyricbuilder.ascpos",String(pos))}catch(x){}};
+ const end=e=>{if(!drag)return;drag=null;bar.classList.remove("drag");try{localStorage.setItem("lyricpal.ascpos",String(pos))}catch(x){}};
  bar.addEventListener("pointerup",end);bar.addEventListener("pointercancel",end);addEventListener("resize",place);
  new MutationObserver(()=>{if(de.classList.contains("focus"))requestAnimationFrame(place)}).observe(de,{attributes:true,attributeFilter:["class"]});
- const SIDE=SV('<path d="M8 7 4 11l4 4"/><path d="M16 7l4 4-4 4"/><path d="M4 11h16"/>');let side=localStorage.getItem("lyricbuilder.ascside")==="left"?"left":"right";
- function setSide(s){side=s;de.setAttribute("data-ascside",s);localStorage.setItem("lyricbuilder.ascside",s);document.querySelectorAll("#fside button").forEach(b=>b.setAttribute("aria-pressed",String((b.dataset.l==="left")===(s==="right"))))}
+ const SIDE=SV('<path d="M8 7 4 11l4 4"/><path d="M16 7l4 4-4 4"/><path d="M4 11h16"/>');let side=localStorage.getItem("lyricpal.ascside")==="left"?"left":"right";
+ function setSide(s){side=s;de.setAttribute("data-ascside",s);localStorage.setItem("lyricpal.ascside",s);document.querySelectorAll("#fside button").forEach(b=>b.setAttribute("aria-pressed",String((b.dataset.l==="left")===(s==="right"))))}
  document.querySelectorAll("#fside button").forEach(b=>b.onclick=()=>setSide(b.dataset.l==="left"?"right":"left"));setSide(side);
  ui()})();
 /* ---------- always open full screen ---------- */
@@ -2451,9 +2459,9 @@ if(window.GSYNC||GMODE){const v=document.getElementById("appver");if(v)v.textCon
  ["touchend","click","keydown"].forEach(t=>d.addEventListener(t,tap,true));
  $("fsbtn").addEventListener("click",()=>{manualExit=isFs()},true);
  ["fullscreenchange","webkitfullscreenchange"].forEach(t=>d.addEventListener(t,()=>{if(isFs())manualExit=false}));
- function set(on){sw.setAttribute("aria-checked",String(on));ls("lyricbuilder.afs",on?"1":"0")}
+ function set(on){sw.setAttribute("aria-checked",String(on));ls("lyricpal.afs",on?"1":"0")}
  sw.onclick=()=>{const on=!want();set(on);manualExit=false;if(on)go()};
- set(ls("lyricbuilder.afs")==="1");go()})();
+ set(ls("lyricpal.afs")==="1");go()})();
 /* ---------- falling weather: each particle has its own rate ---------- */
 (function(){const box=$("wx");if(!box)return;const de=document.documentElement,R=(a,b)=>a+Math.random()*(b-a);let cur="";
  function build(id){box.textContent="";
@@ -2496,9 +2504,9 @@ load();if(!ls(KEY))ls(KEY,JSON.stringify(ROOT));render();refreshHave();setTimeou
 {const $=id=>document.getElementById(id),b=$("ctlbtn"),de=document.documentElement,
  EYE='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
  OFF='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6C3.8 8.4 2 12 2 12s3.6 7 10 7c1.9 0 3.6-.6 5-1.5"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
- function set(off,save){de.classList.toggle("ctloff",off);b.innerHTML=off?OFF:EYE;b.setAttribute("aria-pressed",String(off));const l=off?"Show controls":"Hide controls";b.setAttribute("aria-label",l);b.title=l;if(save)try{localStorage.setItem("lyricbuilder.ctloff",off?"1":"0")}catch(e){}}
+ function set(off,save){de.classList.toggle("ctloff",off);b.innerHTML=off?OFF:EYE;b.setAttribute("aria-pressed",String(off));const l=off?"Show controls":"Hide controls";b.setAttribute("aria-label",l);b.title=l;if(save)try{localStorage.setItem("lyricpal.ctloff",off?"1":"0")}catch(e){}}
  b.onclick=()=>set(!de.classList.contains("ctloff"),true);
- let v=null;try{v=localStorage.getItem("lyricbuilder.ctloff")}catch(e){}set(v==="1",false);}
+ let v=null;try{v=localStorage.getItem("lyricpal.ctloff")}catch(e){}set(v==="1",false);}
 
 /* power saving for animated themes:
    1) every theme animation updates at most 20 times a second (smooth enough for slow drifts, far fewer repaints)

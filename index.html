@@ -8,7 +8,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
-<script src="config.js?v=1.0"></script>
+<script src="config.js?v=1.1"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <title>Lyric Pal</title>
 <meta name="claude:search" content="A songwriting notebook for drafting lyrics in sections like verses and choruses, with chords and tabs per section, word tools for rhymes and meanings, and short voice clips. It looks like a lyric sheet on a music stand and comes in 40 colour themes, from retro consoles to a rainy forest.">
@@ -1116,6 +1116,17 @@ html:not(.gmode) .gonly{display:none!important}html.gmode .conly{display:none!im
 html:not(.focus) .top,html:not(.focus) .wrap,html:not(.focus) .bbar,html:not(.focus) #warnbar{zoom:var(--z-app,1)}
 .modal .mbox{zoom:var(--z-app,1)}#impm .mbox{zoom:calc(var(--z-app,1)*var(--z-wiz,1))}
 #side{zoom:var(--z-words,1)}
+/* serious "not backed up" warning */
+#bkwarn{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;max-width:1200px;margin:10px auto 0;width:calc(100% - 24px);padding:10px 12px 10px 14px;border-radius:16px;border:2px solid var(--danger);background:color-mix(in srgb,var(--danger) 16%,var(--surface));color:var(--ink);font-size:14px;line-height:1.4}
+#bkwarn[hidden]{display:none}
+#bkwarn .bkwt{flex:1 1 260px;min-width:0}#bkwarn .bkwt b{color:var(--danger)}
+#bkwarn .bkwbtns{display:flex;gap:8px;flex-wrap:wrap}
+#bkwarn button{min-height:38px;padding:4px 14px;border-radius:999px;font-weight:800;font-size:13px;border:1.5px solid var(--danger);background:transparent;color:var(--danger);cursor:pointer}
+#bkwarn #bkwfile{background:var(--danger);color:#fff}
+#bkwarn button[hidden]{display:none}
+html.focus #bkwarn{display:none!important}
+.gcard .btn.glocal{min-height:44px;font-size:15px;font-weight:700;background:transparent;border:1.5px solid var(--line);color:var(--mute)}
+.ulog{margin:6px 0 12px;border:1px solid var(--line);border-radius:12px;padding:8px 12px}.ulog summary{cursor:pointer;font-weight:700;min-height:32px;display:flex;align-items:center}.ulog h4{margin:10px 0 4px;font-size:14px}.ulog ul{margin:0 0 4px;padding-left:20px;font-size:14px;display:grid;gap:4px}
 /* animations off */
 html.noanim *,html.noanim *::before,html.noanim *::after{animation:none!important;transition:none!important}
 @media (prefers-reduced-motion:reduce){body::before,body::after{animation:none!important}}
@@ -1132,6 +1143,7 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation:none!importan
       <button class="ib" id="gearbtn" aria-label="Settings" title="Settings" aria-haspopup="dialog" aria-expanded="false"></button>
   </div>
 </header>
+<div id="bkwarn" role="alert" hidden><div class="bkwt"><b id="bkwh"></b><span id="bkwb"></span></div><div class="bkwbtns"><button id="bkwcloud"></button><button id="bkwfile">Save backup file</button></div></div>
 <div id="warnbar" role="status" hidden><span><b>Heads up:</b> your songs aren’t backed up to Claude.</span><button id="warnon">Turn on sync</button></div>
 
 <div class="wrap">
@@ -1224,6 +1236,9 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation:none!importan
   <li><b>No server, no AI, no ads, no tracking.</b> The Wizard turning pasted text into sections runs on your device.</li>
   <li><b>Also built in:</b> chords and tabs for each section, voice memos, a metronome and tuner, auto-scrolling full-screen lyrics, and 40 themes.</li>
   <li><b>On this device only:</b> your theme, text size, colors and switches, plus voice memos. Backup files carry voice memos to another device.</li></ul>
+  <details class="ulog"><summary>Update log</summary>
+   <h4>1.1 · Dec 29, 2026</h4><ul><li>Clear warning when your songs aren’t backed up anywhere, with one-tap Save backup file.</li><li>On the web version you can now use Lyric Pal without a Google account (songs stay on this device).</li></ul>
+   <h4>1.0 · Dec 21, 2026</h4><ul><li>Lyric Pal on the web: Google sign-in, lyric books in Google Drive, sharing, and switching between books.</li><li>Chords and tabs for each section, zoom settings, Wizard step 3, and the new phone bottom bar.</li></ul></details>
   <p class="hint">Made by Gravy.<span class="gonly"> Version <span id="appver"></span> · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a></span></p></div>
   <h3>Word data credits</h3>
   <p class="hint">The rhymes, thesaurus and dictionary are built from these word lists.</p>
@@ -1753,11 +1768,11 @@ function norm(q){return String(q||"").trim().toLowerCase().replace(/\s+/g," ").s
 /* built-in word data: CMU (rhymes, syllables), Moby + WordNet (thesaurus), WordNet (dictionary) */
 const WD={words:null,keys:null,R:null,N:null,M:null,syl:null,sh:{},p:null,ps:null,bad:false};
 function mpush(m,k,v){let a=m.get(k);if(!a)m.set(k,a=[]);a.push(v)}
-function loadWords(){if(WD.p)return WD.p;WD.p=fetch("data/words.txt").then(r=>{if(!r.ok)throw new Error("words");return r.text()}).then(t=>{const W=new Map(),R=new Map(),N=new Map(),M=new Map();
+function loadWords(){if(WD.p)return WD.p;WD.p=fetch("Data/words.txt").then(r=>{if(!r.ok)throw new Error("words");return r.text()}).then(t=>{const W=new Map(),R=new Map(),N=new Map(),M=new Map();
   t.split("\n").forEach(l=>{const p=l.split("\t");if(p.length<4)return;const e={s:+p[1],r:+p[2],n:+p[3],m:p[4]?+p[4]:-1};W.set(p[0],e);mpush(R,e.r,p[0]);mpush(N,e.n,p[0]);if(e.m>-1)mpush(M,e.m,p[0])});
   Object.assign(WD,{words:W,R,N,M})}).catch(e=>{WD.p=null;WD.bad=true;throw e});return WD.p}
-function loadSyl(){if(WD.ps)return WD.ps;WD.ps=fetch("data/syllables.txt").then(r=>r.ok?r.text():"").then(t=>{const m=new Map();t.split("\n").forEach(l=>{const i=l.indexOf("\t");if(i>0)m.set(l.slice(0,i),+l.slice(i+1))});WD.syl=m;refreshSyl()}).catch(()=>{});return WD.ps}
-function shard(kind,w){const c=/^[a-z]/.test(w)?w[0]:"0",k=kind+"-"+c;if(!WD.sh[k])WD.sh[k]=fetch("data/"+k+".json").then(r=>r.ok?r.json():{}).catch(e=>{delete WD.sh[k];throw e});return WD.sh[k]}
+function loadSyl(){if(WD.ps)return WD.ps;WD.ps=fetch("Data/syllables.txt").then(r=>r.ok?r.text():"").then(t=>{const m=new Map();t.split("\n").forEach(l=>{const i=l.indexOf("\t");if(i>0)m.set(l.slice(0,i),+l.slice(i+1))});WD.syl=m;refreshSyl()}).catch(()=>{});return WD.ps}
+function shard(kind,w){const c=/^[a-z]/.test(w)?w[0]:"0",k=kind+"-"+c;if(!WD.sh[k])WD.sh[k]=fetch("Data/"+k+".json").then(r=>r.ok?r.json():{}).catch(e=>{delete WD.sh[k];throw e});return WD.sh[k]}
 function refreshSyl(){ed.querySelectorAll(".ln").forEach(r=>{const t=r.querySelector(".lt"),s=r.querySelector(".sy");if(t&&s){const n=sylLine(t.value);s.textContent=n?String(n):""}})}
 function forms(w){const c=[w],add=x=>{if(x&&x.length>1&&!c.includes(x))c.push(x)};
  if(/'s$/.test(w))add(w.slice(0,-2));if(/in'$/.test(w))add(w.slice(0,-1)+"g");
@@ -1883,7 +1898,7 @@ function toast(m,act,fn){const t=$("toast");t.textContent="";t.append(el("span",
 /* ---------- backup and sync ---------- */
 let DB=null,REF=null,DL=null,ASSETS=null,SYNC=ls("lyricpal.sync")==="1",pT=0;
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
-function stamp(){ls("lyricpal.t",String(Date.now()));if(SYNC&&REF){clearTimeout(pT);pT=setTimeout(push,1500)}}
+function stamp(){ls("lyricpal.t",String(Date.now()));if(window.riskUI)setTimeout(riskUI,0);if(SYNC&&REF){clearTimeout(pT);pT=setTimeout(push,1500)}}
 function snapshot(){return{v:1,t:+(ls("lyricpal.t")||Date.now()),root:ROOT,theme:document.documentElement.getAttribute("data-scheme")}}
 function note(t){$("syncnote").textContent=t}
 function push(){if(!REF)return;const o=snapshot();REF.set({data:JSON.stringify(o),t:o.t}).then(()=>note("Synced "+when(o.t)),()=>note("Couldn’t sync just now. Your songs are still saved on this device."));uploadPending()}
@@ -1895,7 +1910,7 @@ async function applyState(o){if(!o||!o.root||!Array.isArray(o.root.songs)||!o.ro
 function enc(o){return"LP1."+btoa(unescape(encodeURIComponent(JSON.stringify(o))))}
 function dec(s){s=String(s).trim().replace(/\s+/g,"");if(/^L[BP]1\./.test(s))s=s.slice(4);return JSON.parse(decodeURIComponent(escape(atob(s))))}
 function toData(b){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(b)})}
-$("bkcopy").onclick=()=>copy(enc(snapshot()),"Backup code copied. Paste it somewhere safe.");
+$("bkcopy").onclick=()=>{copy(enc(snapshot()),"Backup code copied. Paste it somewhere safe.");ls("lyricpal.lastbk",String(Date.now()));riskUI()};
 $("bkshow").onclick=()=>{$("bkin").hidden=false;$("bktext").focus()};
 $("bkno").onclick=()=>{$("bkin").hidden=true;$("bktext").value=""};
 $("bkgo").onclick=async()=>{let o;try{o=dec($("bktext").value)}catch(e){toast("That code didn’t work. Check you copied all of it.");return}
@@ -1905,11 +1920,26 @@ $("bkfile").onclick=async function(){const SAVE=DL||{save:({filename,data})=>new
  for(const id of Object.keys(ROOT.clips)){const x=await idbGet(id);if(x){try{audio[id]=await toData(x)}catch(e){}}}o.audio=audio;
  const d=new Date(),n="lyric-pal-backup-"+d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")+".txt";
  b.disabled=false;b.textContent="Save backup file";
- SAVE.save({filename:n,data:enc(o)}).then(()=>toast("Backup file saved"),()=>{})};
+ SAVE.save({filename:n,data:enc(o)}).then(()=>{ls("lyricpal.lastbk",String(Date.now()));riskUI();toast("Backup file saved")},()=>{})};
 $("bkload").onclick=()=>{$("bkpick").value="";$("bkpick").click()};
 $("bkpick").onchange=function(){const f=this.files&&this.files[0];if(!f)return;const r=new FileReader();
  r.onload=async()=>{try{await applyState(dec(String(r.result)));stamp();toast("Backup file loaded")}catch(e){toast("That file isn’t a Lyric Pal backup.")}};r.onerror=()=>toast("Couldn’t read that file.");r.readAsText(f)};
-function paintSync(){$("syncsw").setAttribute("aria-checked",String(SYNC));$("warnbar").hidden=!!SYNC||!REF}
+function paintSync(){$("syncsw").setAttribute("aria-checked",String(SYNC));$("warnbar").hidden=!!SYNC||!REF;riskUI()}
+/* serious warning when songs aren't backed up anywhere: no cloud copy, and no recent backup file or code */
+function riskUI(){const w=$("bkwarn");if(!w||!ROOT)return;
+ const web=!!window.GSYNC,cloud=web?!!GSYNC.GD.fileId:!!(SYNC&&REF),canCloud=web?true:!!REF;
+ const any=ROOT.songs.some(s=>s.title||s.sections.some(x=>x.lines.some(l=>l.text.trim())));
+ const last=+(ls("lyricpal.lastbk")||0),changed=+(ls("lyricpal.t")||0),days=last?(Date.now()-last)/864e5:Infinity;
+ let show=!cloud&&any&&(!last||(changed>last&&days>=3));
+ if(web&&!cloud&&!GSYNC.local)show=false;
+ w.hidden=!show;if(!show)return;
+ if(!web)$("warnbar").hidden=true;
+ $("bkwh").textContent=last?"Not backed up since "+when(last)+".":"Your songs aren’t backed up anywhere.";
+ $("bkwb").textContent=last?" Everything you’ve written since then is only in this browser on this device.":" They’re only in this browser on this device, and you haven’t saved a backup file either. Clearing browser data, uninstalling, or losing this phone erases them for good.";
+ const c=$("bkwcloud");c.hidden=!canCloud;c.textContent=web?"Use Google Drive":"Turn on sync"}
+$("bkwfile").onclick=()=>$("bkfile").click();
+$("bkwcloud").onclick=function(){if(window.GSYNC&&GSYNC.signIn)GSYNC.signIn(this);else if(REF){setSync(true);toast("Sync is on")}else openM("setm")};
+window.riskUI=riskUI;setTimeout(riskUI,400);
 function setSync(on){SYNC=on;ls("lyricpal.sync",on?"1":"0");paintSync();if(on){note("Syncing…");push()}else{note("Off. Your synced copy was deleted.");if(REF)REF.delete().catch(()=>{})}}
 $("syncsw").onclick=()=>setSync(!SYNC);
 $("setbtn").onclick=()=>openM("setm");$("aboutbtn").onclick=()=>openM("aboutm");document.querySelectorAll("#setpop .pact").forEach(b=>b.addEventListener("click",()=>{const sp=$("setpop");if(sp&&!sp.hidden)setTimeout(()=>{sp.hidden=true},0)}));
@@ -1943,7 +1973,7 @@ if(window.claude&&claude.use){
    Changes show instantly, wait on this device when offline, and are written to Drive in the background.
    Only runs on the web version (config.js present); inside Claude the app keeps its Claude sync. */
 const GCFG=window.LYRIC_CONFIG||null,GMODE=!!(GCFG&&!(window.claude&&claude.use));
-const APP_VERSION="1.0";
+const APP_VERSION="1.1";
 if(GMODE){
 document.documentElement.classList.add("gmode");
 const SCOPE="https://www.googleapis.com/auth/drive.file",APP_TAG="lyric-pal",BOOK_PREFIX="Lyric Pal - ",FILE_NAME=BOOK_PREFIX+"My lyric book.json";
@@ -2048,7 +2078,7 @@ addEventListener("online",()=>gflush());
 /* the strip under the top bar */
 function setGSync(x){GD.sync=x;gsyncUI()}
 function gsyncUI(){const n=GD.pending.length,w=$("warnbar"),sp=w&&w.querySelector("span"),b=$("warnon");if(!w)return;let t="",btn=false;
- if(!GD.fileId){t=tokenClient?"Saved on this device only. Sign in to keep your songs in Google Drive.":"";btn=!!tokenClient}
+ if(!GD.fileId){t=""}
  else if(GD.sync==="signedout"){t=(n?`${n} change${n===1?"":"s"} waiting to save. `:"")+"Sign in to sync.";btn=true}
  else if(GD.sync==="offline")t=n?`Offline: ${n} change${n===1?"":"s"} will save when you’re back online.`:"Offline: showing the copy on this device.";
  else if(n&&!GD.saving&&GD.sync==="ok"&&retryTimer)t=`${n} change${n===1?"":"s"} waiting to save. Retrying…`;
@@ -2071,7 +2101,7 @@ addEventListener("pagehide",()=>gdiff());
 /* start-up screens */
 function gscreen(kind,text){const g=$("gate");if(!kind){g.hidden=true;return}
  const logo='<img src="icon-192.png" alt="" class="glogo">',here=ROOT.songs.filter(s=>s.title||s.sections.some(x=>x.lines.some(l=>l.text.trim()))).length;
- $("gcard").innerHTML=kind==="gate"?`${logo}<h1>Lyric Pal</h1><p class="hint">Your songs live in a lyric book, saved in Google Drive. Sign in with the Google account that has your book, or the one you want to keep it in.</p><button class="btn pri" data-act="gsign">Continue with Google</button>`
+ $("gcard").innerHTML=kind==="gate"?`${logo}<h1>Lyric Pal</h1><p class="hint">Your songs live in a lyric book, saved in Google Drive. Sign in with the Google account that has your book, or the one you want to keep it in.</p><button class="btn pri" data-act="gsign">Continue with Google</button><button class="btn glocal" data-act="glocal">Use without an account</button>`
   :kind==="onboard"?`<h1>Set up Lyric Pal</h1><p class="hint">Signed in as <b>${gesc(GD.email)}</b></p>
    <div class="gch"><h2>Start a new lyric book</h2><p class="hint">It’s saved in your Google Drive, in My Drive (the main page, not inside a folder), as <b id="gfnp">${gesc(FILE_NAME)}</b>.${here?` The ${here} song${here===1?"":"s"} on this device go into it.`:" Then use Settings › Backup › Load backup file to bring songs over from the Claude version."}</p>
     <label class="hint">Name your book<input id="gbname" type="text" value="${gesc(bookName(FILE_NAME))}" maxlength="80" autocomplete="off"></label>
@@ -2087,7 +2117,11 @@ async function gboot(){
  const c=gs.get(GK.cache);if(c&&c.data&&c.fileId&&c.fileId===gs.get(GK.file)){GD.fileId=c.fileId;GD.version=c.version;GD.server=gnorm(c.data);GD.fileName=c.name||"";SENT=null;gdiff();paintBooks()}
  if(!(await waitFor(()=>window.google&&google.accounts&&google.accounts.oauth2))){if(GD.fileId){setGSync("offline");return}return gscreen("notice","Couldn’t load Google sign-in. Check your connection and reopen the app.")}
  initAuth();gsyncUI();
- if(tokenValid()){try{await gconnect()}catch(e){gbootErr(e)}}else if(GD.fileId)setGSync("signedout");else gscreen("gate")}
+ if(tokenValid()){try{await gconnect()}catch(e){gbootErr(e)}}else if(GD.fileId)setGSync("signedout");else if(GLOCAL()){gscreen("");riskUI()}else gscreen("gate")}
+const GLOCAL=()=>!!gs.get("lp_local");
+async function useLocal(){
+ if(!(await uiAsk({title:"Keep songs only on this phone?",body:`<p><b>Without an account, nothing is backed up.</b> Your songs are saved only in this browser on this device.</p><p>These erase them for good: clearing browser or site data, uninstalling the app, switching to a new phone, or losing or breaking this one.</p><p>You also can’t share lyric books or use them on another device.</p><p>Keep a copy with <b>Settings › Backup › Save backup file</b>, and save one often. You can sign in to Google Drive any time, and your songs move into a lyric book.</p>`,ok:"I understand, continue",cancel:"Go back",danger:true})))return;
+ gs.set("lp_local",true);gscreen("");gsyncUI();riskUI()}
 function gbootErr(e){if(e.needsTap){if(GD.fileId)setGSync("signedout");else gscreen("gate");return}
  if(e.notFound){forgetFile(GD.fileId);gs.del(GK.file);gs.del(GK.cache);GD.fileId=null;gscreen("onboard");toast(e.message);return}
  if(GD.fileId){if(/connection/i.test(e.message))setGSync("offline");else toast(e.message);return}
@@ -2096,7 +2130,7 @@ async function gconnect(){const me=await aboutMe();GD.email=me.emailAddress.toLo
  if(!GD.fileId)GD.fileId=gs.get(GK.file);
  if(!GD.fileId){const f=await findFiles();if(f.length)GD.fileId=f[0].id}
  if(!GD.fileId){gscreen("onboard");return}
- gs.set(GK.file,GD.fileId);await gload(GD.server?"refresh":"open");gscreen("");if(GD.pending.length)gflush()}
+ gs.set(GK.file,GD.fileId);gs.del("lp_local");await gload(GD.server?"refresh":"open");gscreen("");riskUI();if(GD.pending.length)gflush()}
 async function continueWithGoogle(btn){const tok=getToken(true);const lab=btn&&btn.textContent;if(btn){btn.disabled=true;btn.textContent="Connecting…"}
  try{await tok;await gconnect()}catch(e){if(e.needsTap||/sign-in/i.test(e.message)){toast(e.message);return}gbootErr(e)}
  finally{if(btn){btn.disabled=false;btn.textContent=lab||"Continue with Google"}}}
@@ -2174,15 +2208,15 @@ async function shareAppLink(){const url=location.origin+location.pathname;try{if
 async function signOutDevice(){gdiff();
  if(!(await uiAsk({title:"Sign out of this device?",body:`<p>This removes your songs and settings from this device and signs it out of Google. Your lyric books stay in Google Drive, and you can sign back in any time. Voice memos are only on this device, so they go too.</p>${GD.pending.length?`<p><b>${GD.pending.length} change${GD.pending.length===1?"":"s"} haven’t reached Drive yet and will be lost.</b></p>`:""}`,ok:"Sign out",danger:true})))return;
  const t=gs.get(GK.token);try{if(t&&t.access)google.accounts.oauth2.revoke(t.access,()=>{})}catch(e){}
- for(const k of Object.values(GK))gs.del(k);ls(KEY,null);ls("lyricpal.t",null);try{idbClear()}catch(e){}location.reload()}
+ for(const k of Object.values(GK))gs.del(k);gs.del("lp_local");ls(KEY,null);ls("lyricpal.t",null);try{idbClear()}catch(e){}location.reload()}
 
 document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)return;
- switch(b.dataset.act){case "gsign":continueWithGoogle(b);break;case "gnew":createNewFile(b);break;case "gopen":openShared(b);break;case "gretry":location.reload();break;
+ switch(b.dataset.act){case "gsign":continueWithGoogle(b);break;case "glocal":useLocal();break;case "gnew":createNewFile(b);break;case "gopen":openShared(b);break;case "gretry":location.reload();break;
   case "gnew2":askNewFile(b);break;case "gshare":sharePerson(b);break;case "gunshare":unsharePerson(b.dataset.pid,b.dataset.em);break;case "glink":shareAppLink();break;case "gout":signOutDevice();break}});
 $("warnon").onclick=function(){continueWithGoogle(this)};
 $("setbtn").addEventListener("click",()=>paintAcct());$("seth").textContent="Backup & sharing";
 $("libbtn").addEventListener("click",()=>paintBooks());
-window.GSYNC={diff:gdiff,view:gview,GD};
+window.GSYNC={diff:gdiff,view:gview,GD,signIn:b=>continueWithGoogle(b),get local(){return GLOCAL()}};
 window.gboot=gboot;
 }
 

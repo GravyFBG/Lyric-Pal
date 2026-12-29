@@ -1,7 +1,7 @@
 // Makes Lyric Pal installable and lets it open with no signal.
 // The app and its word lists: network first (so updates show up right away), saved copy when offline.
 // Fonts (Google Fonts): saved the first time they load, then used from the saved copy.
-const CACHE = 'lyric-pal-v1.0';
+const CACHE = 'lyric-pal-v1.1';
 const FONTS = 'lyric-pal-fonts';
 const SHELL = ['./', 'index.html', 'config.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL))); self.skipWaiting(); });
@@ -20,7 +20,7 @@ self.addEventListener('fetch', e => {
   }
   if (url.origin !== location.origin) return; // Google sign-in and Drive calls go straight to Google
   // word lists never change between releases: use the saved copy first
-  if (url.pathname.includes('/data/')) {
+  if (/\/data\//i.test(url.pathname)) {
     e.respondWith(caches.open('lyric-pal-words-1').then(c => c.match(e.request).then(hit => hit || fetch(e.request).then(res => {
       if (res.ok) c.put(e.request, res.clone()); return res;
     }))));

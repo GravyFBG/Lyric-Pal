@@ -2335,18 +2335,16 @@ if(window.GSYNC||GMODE){const v=document.getElementById("appver");if(v)v.textCon
  document.querySelectorAll("[data-z]").forEach(b=>b.onclick=()=>{const k=b.dataset.z;Z[k]=Math.max(R[k][0],Math.min(R[k][1],Math.round((Z[k]+(+b.dataset.d)*.1)*10)/10));ls(K[k],String(Z[k]));apply(k)})})();
 
 /* ---------- lyrics only ---------- */
-(function(){const d=document,de=d.documentElement;let ourFs=false;
+(function(){const d=document,de=d.documentElement;
  $("focbtn").innerHTML=IC.lines;$("bfoc").innerHTML=IC.lines+"<span>Lyrics</span>";$("focx").innerHTML=IC.x+"<span>Exit</span>";$("fgear").innerHTML=IC.gear;
  const AL={left:SV('<path d="M4 6h16M4 10h10M4 14h16M4 18h10"/>'),center:SV('<path d="M4 6h16M7 10h10M4 14h16M7 18h10"/>'),right:SV('<path d="M4 6h16M10 10h10M4 14h16M10 18h10"/>')};
  function setAlign(a){de.setAttribute("data-align",a);ls("lyricpal.align",a);d.querySelectorAll(".fal button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.a===a)))}
  d.querySelectorAll(".fal button").forEach(b=>{b.innerHTML=AL[b.dataset.a];b.title=b.getAttribute("aria-label");b.onclick=()=>setAlign(b.dataset.a)});
  setAlign(ls("lyricpal.align")||"left");
- const isFs=()=>!!(d.fullscreenElement||d.webkitFullscreenElement);
- function enter(){closeSide();if(d.activeElement&&d.activeElement.blur)d.activeElement.blur();de.classList.add("focus");render();if(window.applyTextSize)applyTextSize();try{if(!isFs()){const r=de.requestFullscreen||de.webkitRequestFullscreen;if(r){const p=r.call(de,{navigationUI:"hide"});ourFs=true;if(p&&p.catch)p.catch(()=>{ourFs=false})}}}catch(e){ourFs=false}(window.scrollTo({top:0}),document.querySelector("main.sheet").scrollTop=0)}
- function leave(){de.classList.remove("focus");render();if(window.applyTextSize)applyTextSize();if(ourFs&&isFs()){try{(d.exitFullscreen||d.webkitExitFullscreen).call(d)}catch(e){}}ourFs=false}
+ function enter(){closeSide();if(d.activeElement&&d.activeElement.blur)d.activeElement.blur();de.classList.add("focus");render();if(window.applyTextSize)applyTextSize();(window.scrollTo({top:0}),document.querySelector("main.sheet").scrollTop=0)}
+ function leave(){de.classList.remove("focus");render();if(window.applyTextSize)applyTextSize();}
  $("focbtn").onclick=$("bfoc").onclick=enter;$("focx").onclick=leave;(function(){const b=$("ascr"),g=b&&b.querySelector(".ascg");if(g)g.after($("focx"),$("fgear"))})();
- d.addEventListener("keydown",e=>{if(e.key==="Escape"&&de.classList.contains("focus")&&!OPEN)leave()});
- const fc=()=>{if(!isFs()&&ourFs){ourFs=false;de.classList.remove("focus");render();if(window.applyTextSize)applyTextSize()}};d.addEventListener("fullscreenchange",fc);d.addEventListener("webkitfullscreenchange",fc)})();
+ d.addEventListener("keydown",e=>{if(e.key==="Escape"&&de.classList.contains("focus")&&!OPEN)leave()});})();
 
 /* ---------- paste and format import ---------- */
 (function(){const ta=$("imtext"),pv=$("imprev"),go=$("imdo");
@@ -2483,19 +2481,7 @@ if(window.GSYNC||GMODE){const v=document.getElementById("appver");if(v)v.textCon
  function setSide(s){side=s;de.setAttribute("data-ascside",s);localStorage.setItem("lyricpal.ascside",s);document.querySelectorAll("#fside button").forEach(b=>b.setAttribute("aria-pressed",String((b.dataset.l==="left")===(s==="right"))))}
  document.querySelectorAll("#fside button").forEach(b=>b.onclick=()=>setSide(b.dataset.l==="left"?"right":"left"));setSide(side);
  ui()})();
-/* ---------- always open full screen ---------- */
-(function(){const d=document,de=d.documentElement,sw=$("afssw");if(!sw)return;
- const can=!!(de.requestFullscreen||de.webkitRequestFullscreen);if(!can){sw.closest(".prow").hidden=true;return}
- const isFs=()=>!!(d.fullscreenElement||d.webkitFullscreenElement),want=()=>sw.getAttribute("aria-checked")==="true";
- let manualExit=false;
- const go=()=>{if(isFs()||!want())return;try{const p=(de.requestFullscreen||de.webkitRequestFullscreen).call(de);if(p&&p.catch)p.catch(()=>{})}catch(e){}};
- const tap=e=>{if(!want()||isFs()||manualExit)return;if(e.target&&e.target.closest&&e.target.closest("#fsbtn,#afssw"))return;go()};
- ["touchend","click","keydown"].forEach(t=>d.addEventListener(t,tap,true));
- $("fsbtn").addEventListener("click",()=>{manualExit=isFs()},true);
- ["fullscreenchange","webkitfullscreenchange"].forEach(t=>d.addEventListener(t,()=>{if(isFs())manualExit=false}));
- function set(on){sw.setAttribute("aria-checked",String(on));ls("lyricpal.afs",on?"1":"0")}
- sw.onclick=()=>{const on=!want();set(on);manualExit=false;if(on)go()};
- set(ls("lyricpal.afs")==="1");go()})();
+
 /* ---------- falling weather: each particle has its own rate ---------- */
 (function(){const box=$("wx");if(!box)return;const de=document.documentElement,R=(a,b)=>a+Math.random()*(b-a);let cur="";
  function build(id){box.textContent="";
@@ -2515,15 +2501,6 @@ if(window.GSYNC||GMODE){const v=document.getElementById("appver");if(v)v.textCon
    p.style.cssText=`--fps:20;--x:${R(-2,125).toFixed(1)}%;--y:${R(3,90).toFixed(0)}vh;--l:${(12+z*16).toFixed(0)}px;--d:${d.toFixed(2)}s;--dl:${(-R(0,d)).toFixed(2)}s;--o:${(.28+z*.4).toFixed(2)}`;p.style.setProperty('--n',Math.max(1,Math.round(parseFloat(p.style.getPropertyValue('--d'))*20)));if(p.style.getPropertyValue('--sw'))p.style.setProperty('--n2',Math.max(1,Math.round(parseFloat(p.style.getPropertyValue('--sw'))*20)));box.append(p)}}
  function sync(){const id=de.getAttribute("data-scheme")||"";if(id===cur)return;cur=id;build(["fall","winter","spring","gravy","forestrain"].includes(id)?id:"")}
  new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:["data-scheme"]});sync()})();
-/* ---------- full screen ---------- */
-(function(){const d=document,de=d.documentElement,b=$("fsbtn");if(!b)return;
- if(!(de.requestFullscreen||de.webkitRequestFullscreen)){de.classList.add("nofs");return}
- const on=SV('<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>'),off=SV('<path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/>');
- const isFs=()=>!!(d.fullscreenElement||d.webkitFullscreenElement);
- function paint(){const f=isFs();b.innerHTML=f?off:on;b.setAttribute("aria-label",f?"Exit full screen":"Full screen");b.title=b.getAttribute("aria-label");b.setAttribute("aria-pressed",String(f))}
- b.onclick=()=>{try{let p;if(isFs())p=(d.exitFullscreen||d.webkitExitFullscreen).call(d);else p=(de.requestFullscreen||de.webkitRequestFullscreen).call(de,{navigationUI:"hide"});if(p&&p.catch)p.catch(()=>toast("Full screen isn’t available here. Open the app in its own tab, or add it to your home screen."))}catch(e){toast("Full screen isn’t available here. Open the app in its own tab, or add it to your home screen.")}};
- d.addEventListener("fullscreenchange",paint);d.addEventListener("webkitfullscreenchange",paint);paint()})();
-
 /* ---------- start ---------- */
 load();if(!ls(KEY))ls(KEY,JSON.stringify(ROOT));render();refreshHave();setTimeout(()=>loadWords().catch(()=>{}),300);
 }
